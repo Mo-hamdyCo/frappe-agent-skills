@@ -1,0 +1,40 @@
+# API: oauth
+
+### frappe.oauth
+- **class OAuthWebRequestValidator**(RequestValidator) L17
+  - `validate_client_id(self, client_id, request, *args, **kwargs)` L19
+  - `validate_redirect_uri(self, client_id, redirect_uri, request, *args, **kwargs)` L29
+  - `get_default_redirect_uri(self, client_id, request, *args, **kwargs)` L44
+  - `validate_scopes(self, client_id, scopes, client, request, *args, **kwargs)` L50
+  - `get_default_scopes(self, client_id, request, *args, **kwargs)` L55
+  - `validate_response_type(self, client_id, response_type, client, request, *args, **kwargs)` L62
+  - `save_authorization_code(self, client_id, code, request, *args, **kwargs)` L77
+  - `authenticate_client(self, request: Request, *args, **kwargs)` — Loads the client based on request parameters and sets in oauth request. L95
+  - `authenticate_client_id(self, client_id, request, *args, **kwargs)` L122
+  - `validate_code(self, client_id, code, client, request, *args, **kwargs)` L131
+  - `confirm_redirect_uri(self, client_id, code, redirect_uri, client, *args, **kwargs)` L172
+  - `validate_grant_type(self, client_id, grant_type, client, request, *args, **kwargs)` L183
+  - `validate_user(self, username, password, client, request, *args, **kwargs)` — Resource Owner Password Credentials Grant is not supported. L188
+  - `save_bearer_token(self, token, request, *args, **kwargs)` L198
+  - `invalidate_authorization_code(self, client_id, code, request, *args, **kwargs)` L229
+  - `validate_bearer_token(self, token, scopes, request)` L238
+  - `get_original_scopes(self, refresh_token, request, *args, **kwargs)` L260
+  - `revoke_token(self, token, token_type_hint, request, *args, **kwargs)` — Revoke an access or refresh token. L268
+  - `validate_refresh_token(self, refresh_token, client, request, *args, **kwargs)` — Ensure the Bearer token is valid and authorized access to scopes. L286
+  - `finalize_id_token(self, id_token, token, token_handler, request)` L317
+  - `get_authorization_code_nonce(self, client_id, code, redirect_uri, request)` L345
+  - `get_authorization_code_scopes(self, client_id, code, redirect_uri, request)` L351
+  - `get_jwt_bearer_token(self, token, token_handler, request)` L360
+  - `get_userinfo_claims(self, request)` L370
+  - `validate_id_token(self, token, scopes, request)` L374
+  - `validate_jwt_bearer_token(self, token, scopes, request)` L384
+  - `validate_silent_authorization(self, request)` — Ensure the logged in user has authorized silent OpenID authorization. L394
+  - `validate_silent_login(self, request)` — Ensure session user has authorized silent OpenID login. L413
+  - `validate_user_match(self, id_token_hint, scopes, claims, request)` — Ensure client supplied user id hint matches session user. L436
+- `calculate_at_hash(access_token, hash_alg)` — Helper method for calculating an access token L499
+- `delete_oauth2_data()` L521
+- `get_client_scopes(client_id)` L526
+- `get_userinfo(user)` L531
+- `get_url_delimiter(separator_character=' ')` L560
+- `generate_json_error_response(e)` L564
+- `get_server_url()` L579

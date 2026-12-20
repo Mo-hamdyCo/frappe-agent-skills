@@ -1,0 +1,32 @@
+# API: boot
+
+### frappe.boot
+- `get_bootinfo()` — build and return boot info L37
+- `remove_apps_with_incomplete_dependencies(bootinfo)` L133
+- `get_letter_heads()` L155
+- `load_conf_settings(bootinfo)` L168
+- `load_desktop_data(bootinfo)` L177
+- `get_allowed_pages(cache=False)` L185
+- `get_allowed_reports(cache=False)` L189
+- `get_allowed_report_names(cache=False)` L193
+- `get_user_pages_or_reports(parent, cache=False)` L197
+- `load_translations(bootinfo)` L308
+- `get_user_info()` L315
+- `get_user(bootinfo)` — get user info L326
+- `add_home_page(bootinfo, docs)` — load home page L331
+- `add_timezone_info(bootinfo)` L349
+- `load_print(bootinfo, doclist)` L357
+- `load_print_css(bootinfo, print_settings)` L364
+- `get_unseen_notes()` L372
+- `get_success_action()` L391
+- `get_link_preview_doctypes()` L395
+- `get_additional_filters_from_hooks()` L412
+- `add_layouts(bootinfo)` L421
+- `get_desk_settings()` L426
+- `get_notification_settings()` L432
+- `get_link_title_doctypes()` L436
+- `set_time_zone(bootinfo)` L446
+- `load_country_doc(bootinfo)` L454
+- `load_currency_docs(bootinfo)` L464
+- `add_subscription_conf()` L485
+- `get_sentry_dsn()` L492

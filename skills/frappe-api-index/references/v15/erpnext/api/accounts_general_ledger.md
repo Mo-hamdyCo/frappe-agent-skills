@@ -1,0 +1,35 @@
+# API: accounts.general_ledger
+
+### erpnext.accounts.general_ledger
+- `make_gl_entries(gl_map, cancel=False, adv_adj=False, merge_entries=True, update_outstanding='Yes', from_repost=False)` L28
+- `make_acc_dimensions_offsetting_entry(gl_map)` L63
+- `get_accounting_dimensions_for_offsetting_entry(gl_map, company)` L103
+- `validate_disabled_accounts(gl_map)` L131
+- `validate_accounting_period(gl_map)` L150
+- `process_gl_map(gl_map, merge_entries=True, precision=None, from_repost=False)` L180
+- `distribute_gl_based_on_cost_center_allocation(gl_map, precision=None, from_repost=False)` L195
+- `get_transaction_currency_precision(entry, default_precision)` L233
+- `split_gl_entry_by_cost_center_allocation(gl_entry, cost_center_allocation, precision)` L242
+- `get_cost_center_allocation_data(company, posting_date, cost_center)` L269
+- `merge_similar_entries(gl_map, precision=None)` L296
+- `get_merge_properties(dimensions=None)` L352
+- `get_merge_key(entry, merge_properties)` L372
+- `check_if_in_list(gle, gl_map)` L380
+- `toggle_debit_credit_if_negative(gl_map)` L386
+- `save_entries(gl_map, adv_adj, update_outstanding, from_repost=False)` L429
+- `make_entry(args, adv_adj, update_outstanding, from_repost=False, *, from_reversal=False)` L447
+- `validate_cwip_accounts(gl_map)` — Validate that CWIP account are not used in Journal Entry L466
+- `process_debit_credit_difference(gl_map)` L493
+- `get_debit_credit_difference(gl_map, precision)` L526
+- `get_debit_credit_allowance(voucher_type, precision)` L550
+- `raise_debit_credit_not_equal_error(debit_credit_diff, voucher_type, voucher_no)` L559
+- `has_opening_entries(gl_map: list)` L567
+- `make_round_off_gle(gl_map, debit_credit_diff, trx_cur_debit_credit_diff, precision)` L574
+- `update_accounting_dimensions(round_off_gle)` L647
+- `get_round_off_account_and_cost_center(company, voucher_type, voucher_no, use_company_default=False)` L677
+- `make_reverse_gl_entries(gl_entries=None, voucher_type=None, voucher_no=None, adv_adj=False, update_outstanding='Yes', partial_cancel=False, posting_date=None)` — Get original gl entries of the voucher L711
+- `check_freezing_date(posting_date, adv_adj=False)` — Nobody can do GL Entries where posting date is before freezing date L832
+- `validate_opening_entry_against_pcv(company)` L856
+- `validate_against_pcv(is_opening, posting_date, company)` L870
+- `set_as_cancel(voucher_type, voucher_no)` — Set is_cancelled=1 in all original gl entries for the voucher L892
+- `validate_allowed_dimensions(gl_entry, dimension_filter_map)` L904

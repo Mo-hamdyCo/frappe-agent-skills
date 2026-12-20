@@ -1,0 +1,32 @@
+# API: sessions
+
+### frappe.sessions
+- `clear()` [W] L31
+- `clear_sessions(user=None, keep_current=False, force=False)` — Clear other sessions of the current user. Called at login / logout L38
+- `get_sessions_to_clear(user=None, keep_current=False, force=False)` — Returns sessions of the current user. Called at login / logout L54
+- `delete_session(sid=None, user=None, reason='Session Expired')` L81
+- `clear_all_sessions(reason=None)` — This effectively logs out all users L103
+- `get_expired_sessions()` — Returns list of expired sessions L112
+- `clear_expired_sessions()` — This function is meant to be called from scheduler L121
+- `get()` — get session boot info L127
+- `get_boot_assets_json()` [W] L192
+- `get_csrf_token()` L196
+- `generate_csrf_token()` L203
+- **class Session**() L209
+  - `validate_user(self)` L242
+  - `start(self, session_end: str | None=None, audit_user: str | None=None)` — start a new session L249
+  - `insert_session_record(self)` L298
+  - `resume(self)` — non-login request: load a session L309
+  - `get_session_record(self)` — get session record, or return the standard Guest Record L328
+  - `get_session_data(self)` L342
+  - `get_session_data_from_cache(self)` L352
+  - `get_session_data_from_db(self)` L373
+  - `start_as_guest(self)` — all guests share the same 'Guest' session L395
+  - `update(self, force=False)` — extend session expiry L400
+  - `set_impersonated(self, original_user)` L439
+- `get_expiry_period_for_query()` L445
+- `get_expiry_in_seconds(expiry=None)` L452
+- `get_expired_threshold()` — Get cutoff time before which all sessions are considered expired. L460
+- `get_expiry_period()` L469
+- `get_geo_from_ip(ip_addr)` L479
+- `get_geo_ip_country(ip_addr)` L496

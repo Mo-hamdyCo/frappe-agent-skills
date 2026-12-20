@@ -1,0 +1,437 @@
+# API: model
+
+### frappe.model
+- `delete_fields(args_dict, delete=0)` — Delete a field. L161
+- `get_permitted_fields(doctype: str, parenttype: str | None=None, user: str | None=None, permission_type: str | None=None, *, ignore_virtual=False)` L217
+- `is_default_field(fieldname: str)` L265
+
+### frappe.model.create_new
+- `get_new_doc(doctype, parent_doc=None, parentfield=None, as_dict=False)` L18
+- `make_new_doc(doctype)` L34
+- `set_user_and_static_default_values(doc)` L50
+- `get_user_default_value(df, defaults, doctype_user_permissions, allowed_records, default_doc)` L80
+- `get_static_default_value(df, doctype_user_permissions, allowed_records)` L99
+- `validate_value_via_user_permissions(df, doctype_user_permissions, allowed_records, user_default=None)` L121
+- `set_dynamic_default_values(doc, parent_doc, parentfield)` L135
+- `user_permissions_exist(df, doctype_user_permissions)` L160
+- `get_default_based_on_another_field(df, user_permissions, parent_doc)` L168
+
+### frappe.model.db_query
+- `validate_generated_query(query: str)` — Parse a finally generated query and reject constructs a list query must never contain. L229
+- **class DatabaseQuery**() L289
+  - `doctype_meta(self)` L309
+  - `query_tables(self)` L315
+  - `execute(self, fields=None, filters=None, or_filters=None, docstatus=None, group_by=None, order_by=DefaultOrderBy, limit_start=False, limit_page_length=None, as_list=False, with_childnames=False, debug=False, ignore_permissions=False, user=None, with_comment_count=False, join='left join', distinct=False, start=None, page_length=None, limit=None, ignore_ifnull=False, save_user_settings=False, save_user_settings_fields=False, update=None, add_total_row=None, user_settings=None, reference_doctype=None, run=True, strict=True, pluck=None, ignore_ddl=False, *, parent_doctype=None)` L318
+  - `build_and_run(self)` L446
+  - `validate_generated_query(self, args)` — Validate the finally generated query as a last line of defense. L490
+  - `prepare_args(self)` L508
+  - `prepare_select_args(self, args)` L611
+  - `parse_args(self)` — Convert fields and filters from strings to list, dicts L624
+  - `sanitize_fields(self)` — regex : ^.*[,();].* L670
+  - `extract_tables(self)` — extract tables from fields L780
+  - `append_table(self, table_name)` L818
+  - `append_link_table(self, doctype, fieldname)` L823
+  - `check_read_permission(self, doctype: str, parent_doctype: str | None=None)` L896
+  - `set_field_tables(self)` — If there are more than one table, the fieldname must not be ambiguous. L918
+  - `cast_name_fields(self)` L931
+  - `get_table_columns(self)` L936
+  - `set_optional_columns(self)` — Removes optional columns like `_user_tags`, `_comments` etc. if not in table L945
+  - `build_conditions(self)` L969
+  - `validate_fieldlevel_permissions_for_filters(self)` — Block filtering by a field the user can't read at its permlevel. L986
+  - `can_read_field(self, doctype: str, fieldname: str)` L1002
+  - `build_filter_conditions(self, filters, conditions: list, ignore_permissions=None)` — build conditions from user filters L1021
+  - `remove_field(self, idx: int)` L1032
+  - `apply_fieldlevel_read_permissions(self)` — Apply fieldlevel read permissions to the query L1038
+  - `is_permitted_column(self, column, permitted_fields, permitted_child_table_fields)` L1098
+  - `prepare_filter_condition(self, f)` — Returns a filter condition in the format: L1120
+  - `build_match_conditions(self, as_condition=True)` — add match conditions if applicable L1354
+  - `get_parent_row_permission_condition(self)` — Restrict child rows to parents the user has row-level (not just doctype-level) access to. L1426
+  - `get_share_condition(self)` L1453
+  - `add_user_permissions(self, user_permissions)` L1459
+  - `get_permission_query_conditions(self)` L1519
+  - `set_order_by(self, args)` L1534
+  - `validate_order_by_and_group_by(self, parameters: str)` — Check order by, group by so that atleast one column is selected and does not have subquery L1574
+  - `validate_fieldlevel_permissions_for_sort(self, parameters: str)` — Block sorting/grouping by a field the user can't read at its permlevel. L1617
+  - `add_limit(self)` L1652
+  - `add_comment_count(self, result)` L1658
+  - `selects_own_name(self)` — Distinct rows stay one per document only when they carry the document's own name. L1668
+  - `update_user_settings(self)` L1676
+- `cast_name(column: str)` — Casts name field to varchar for postgres L1693
+- `check_parent_permission(parent, child_doctype)` L1725
+- `get_order_by(doctype, meta)` L1741
+- `has_any_user_permission_for_doctype(doctype, user, applicable_for)` L1769
+- `get_between_date_filter(value, df=None)` — Handle datetime filter bounds for between filter values. L1780
+- `get_additional_filter_field(additional_filters_config, f, value)` L1816
+- `get_date_range(operator: str, value: str)` L1827
+- `requires_owner_constraint(role_permissions)` — Returns True if "select" or "read" isn't available without being creator. L1848
+- `quote_field(field: str)` L1868
+- `wrap_grave_quotes(table: str)` L1874
+- `is_plain_field(field: str)` L1880
+- `in_function(substr: str, field: str)` L1887
+- `strip_alias(field: str)` L1894
+
+### frappe.model.delete_doc
+- `delete_doc(doctype=None, name=None, force=0, ignore_doctypes=None, for_reload=False, ignore_permissions=False, flags=None, ignore_on_trash=False, ignore_missing=True, delete_permanently=False)` — Deletes a doc(dt, dn) and validates if it is not submitted and not linked in a live record L23
+- `add_to_deleted_document(doc)` — Add this document to Deleted Document table. Called after delete L195
+- `update_naming_series(doc)` L209
+- `delete_from_table(doctype: str, name: str, ignore_doctypes: list[str], doc)` L218
+- `update_flags(doc, flags=None, ignore_permissions=False)` L241
+- `check_permission_and_not_submitted(doc)` L251
+- `get_linked_docs(doc, method='Delete')` — Return a list of documents that are statically linked to the given document. L276
+- `check_if_doc_is_linked(doc, method='Delete')` — Raises exception if the given document is linked in another record. L345
+- `get_dynamic_linked_docs(doc, method='Delete')` — Return a list of documents that are dynamically linked to the given document. L355
+- `check_if_doc_is_dynamically_linked(doc, method='Delete')` — Raise `frappe.LinkExistsError` if the document is dynamically linked L435
+- `raise_link_exists_exception(doc, reference_doctype, reference_docname, row='')` L445
+- `delete_dynamic_links(doctype, name)` L461
+- `delete_references(doctype, reference_doctype, reference_name, reference_doctype_field='reference_doctype', reference_name_field='reference_name')` L480
+- `clear_references(doctype, reference_doctype, reference_name, reference_doctype_field='reference_doctype', reference_name_field='reference_name')` L492
+- `clear_timeline_references(link_doctype, link_name)` L510
+- `insert_feed(doc)` L514
+- `delete_controllers(doctype, module)` — Delete controller code in the doctype folder L536
+
+### frappe.model.docfield
+- `supports_translation(fieldtype)` L9
+
+### frappe.model.docstatus
+- **class DocStatus**(int) L5
+  - `is_draft(self)` L6
+  - `is_submitted(self)` L9
+  - `is_cancelled(self)` L12
+  - `draft()` L18
+  - `submitted()` L22
+  - `cancelled()` L26
+
+### frappe.model.document
+- `get_controller(doctype)` — Returns the locally cached **class** object of the given DocType. L76
+- `import_controller(doctype)` L94
+- `get_doc(*args, **kwargs)` — returns a frappe.model.Document object. L134
+- **class Document**(_DocumentBase) L200
+  - `init_from_dict(self, d: dict)` — Set values from `d` on this document without loading anything from the database. L253
+  - `is_locked(self)` L266
+  - `load_from_db(self)` — Load document and children from database and create properties L276
+  - `reload(self)` — Reload document from database L337
+  - `get_latest(self)` L341
+  - `check_permission(self, permtype='read', permlevel=None)` — Raise `frappe.PermissionError` if not permitted L347
+  - `has_permission(self, permtype='read', *, debug=False, user=None)` — Call `frappe.permissions.has_permission` if `ignore_permissions` flag isn't truthy L352
+  - `raise_no_permission_to(self, perm_type)` — Raise `frappe.PermissionError`. L372
+  - `insert(self, ignore_permissions=None, ignore_links=None, ignore_if_duplicate=False, ignore_mandatory=None, set_name=None, set_child_names=True)` — Insert the document in the database (as a new document). L383
+  - `check_if_locked(self)` L472
+  - `save(self, *args, **kwargs)` — Wrapper for _save L498
+  - `validate_amended_from(self)` L561
+  - `copy_attachments_from_amended_from(self)` — Copy attachments from `amended_from` L568
+  - `update_children(self)` — update child tables L588
+  - `update_child_table(self, fieldname: str, df: Optional['DocField']=None)` — sync child table for given fieldname L593
+  - `get_doc_before_save(self)` L625
+  - `has_value_changed(self, fieldname)` — Return True if value has changed before and after saving. L628
+  - `set_new_name(self, force=False, set_name=None, set_child_names=True)` — Calls `frappe.naming.set_new_name` for parent and child docs. L649
+  - `get_title(self)` — Get the document title based on title_field or `title` or `name` L675
+  - `set_title_field(self)` — Set title field based on template L679
+  - `update_single(self, d)` — Updates values for Single type Document in `tabSingles`. L699
+  - `set_user_and_timestamp(self)` L716
+  - `set_docstatus(self)` L739
+  - `validate_workflow(self)` — Validate if the workflow transition is valid L809
+  - `validate_set_only_once(self)` — Validate that fields are not changed if not in insert L821
+  - `is_child_table_same(self, fieldname)` — Validate child table is same as original table before saving L851
+  - `apply_fieldlevel_read_permissions(self)` — Remove values the user is not allowed to read. L880
+  - `copy_with_fieldlevel_read_permissions(self)` — Return a copy without the values the user is not allowed to read, so that this document st L909
+  - `validate_higher_perm_levels(self)` — If the user does not have permissions at permlevel > 0, then reset the values to original  L928
+  - `get_permlevel_access(self, permission_type='write')` L953
+  - `has_permlevel_access_to(self, fieldname, df=None, permission_type='read')` L963
+  - `get_permissions(self)` L969
+  - `check_if_latest(self)` — Checks if `modified` timestamp provided by document being updated is same as the L995
+  - `check_docstatus_transition(self, to_docstatus)` — Ensures valid `docstatus` transition. L1027
+  - `set_parent_in_children(self)` — Updates `parent` and `parenttype` property in all children. L1072
+  - `set_name_in_children(self)` L1078
+  - `validate_update_after_submit(self)` L1084
+  - `get_all_children(self, parenttype=None)` — Returns all children documents from **Table** type fields in a list. L1140
+  - `run_method(self, method: str, *args, **kwargs)` — run standard triggers, plus those in hooks L1154
+  - `run_trigger(self, method, *args, **kwargs)` L1177
+  - `run_notifications(self, method)` — Run notifications for this method L1180
+  - `submit(self)` [W] — Submit the document. Sets `docstatus` = 1, then saves. L1253
+  - `cancel(self)` [W] — Cancel the document. Sets `docstatus` = 2, then saves. L1258
+  - `rename(self, name: str | int, merge: bool=False, force: bool=False, validate_rename: bool=True)` [W] — Rename the document to `name`. This transforms the current object. L1263
+  - `delete(self, ignore_permissions=False, force=False, *, delete_permanently=False)` — Delete document. L1269
+  - `run_before_save_methods(self)` — Run standard methods before     `INSERT` or `UPDATE`. Standard Methods are: L1280
+  - `load_doc_before_save(self, *, raise_exception: bool=False)` — load existing document from db before saving L1312
+  - `run_post_save_methods(self)` — Run standard methods after `INSERT` or `UPDATE`. Standard Methods are: L1328
+  - `clear_cache(self)` L1363
+  - `reset_seen(self)` — Clear _seen property and set current user as seen L1366
+  - `notify_update(self)` — Publish realtime that the current document is modified L1377
+  - `db_set(self, fieldname, value=None, update_modified=True, notify=False, commit=False)` — Set a value in the document object, update the timestamp and update the database. L1394
+  - `db_get(self, fieldname)` — get database value for this fieldname L1455
+  - `check_no_back_links_exist(self)` — Check if document links to any active document before Cancel. L1459
+  - `save_version(self)` — Save version info L1467
+  - `hook(f)` — Decorator: Make method `hookable` (i.e. extensible by another app). L1494
+  - `is_whitelisted(self, method_name)` L1537
+  - `validate_value(self, fieldname, condition, val2, doc=None, raise_exception=None)` — Check that value of fieldname should be 'condition' val2 L1544
+  - `validate_table_has_rows(self, parentfield, raise_exception=None)` — Raise exception if Table field is empty. L1576
+  - `round_floats_in(self, doc, fieldnames=None, do_not_round_fields=None)` — Round floats for all `Currency`, `Float`, `Percent` fields for the given doc. L1584
+  - `get_url(self)` — Returns Desk URL for this document. L1610
+  - `add_comment(self, comment_type: str='Comment', text: str | None=None, comment_email: str | None=None, comment_by: str | None=None)` [W] — Add a comment to this document. L1615
+  - `add_seen(self, user=None)` — add the given/current user to list of users who have seen this document (_seen) L1638
+  - `add_viewed(self, user=None, force=False, unique_views=False)` — add log to communication when a user views a document L1654
+  - `log_error(self, title=None, message=None, *, defer_insert=False)` — Helper function to create an Error Log L1681
+  - `get_signature(self)` — Return signature (hash) for private URL. L1691
+  - `get_document_share_key(self, expires_on=None, no_expiry=False)` L1695
+  - `get_liked_by(self)` L1719
+  - `set_onload(self, key, value)` L1726
+  - `get_onload(self, key=None)` L1731
+  - `queue_action(self, action, **kwargs)` — Run an action in background. If the action has an inner function, L1737
+  - `lock(self, timeout=None)` — Creates a lock file for the given document. If timeout is set, L1764
+  - `unlock(self)` — Delete the lock file for this document L1786
+  - `validate_from_to_dates(self, from_date_field: str, to_date_field: str)` — Validate that the value of `from_date_field` is not later than the value of `to_date_field L1792
+  - `get_assigned_users(self)` L1816
+  - `add_tag(self, tag)` — Add a Tag to this document L1830
+  - `remove_tag(self, tag)` — Remove a Tag to this document L1836
+  - `get_tags(self)` — Return a list of Tags attached to this document L1842
+  - `deferred_insert(self)` — Push the document to redis temporarily and insert later. L1848
+  - `meta(self)` L1895
+  - `permitted_fieldnames(self)` L1899
+  - `remove_unpicklable_values(self, state)` — Remove unpicklable values before pickling L1915
+  - `update(self, d)` — Update multiple fields of a doctype using a dictionary of key-value pairs. L1922
+  - `update_if_missing(self, d)` — Set default values for fields without existing values L1942
+  - `get_db_value(self, key)` L1957
+  - `get(self, key, filters=None, limit=None, default=None)` L1960
+  - `getone(self, key, filters=None)` L1978
+  - `set(self, key, value, as_value=False)` L1981
+  - `delete_key(self, key)` L1996
+  - `append(self, key: str, value: D | dict | None=None, position: int=-1)` — Append an item to a child table. L2000
+  - `parent_doc(self)` L2034
+  - `parent_doc(self, value)` L2043
+  - `parent_doc(self)` L2047
+  - `extend(self, key, value)` L2050
+  - `remove(self, doc)` L2059
+  - `get_valid_dict(self, sanitize=True, convert_dates_to_str=False, ignore_nulls=False, ignore_virtual=False)` L2110
+  - `init_child_tables(self)` — This is needed so that one can loop over child table properties L2179
+  - `init_valid_columns(self)` L2189
+  - `get_valid_columns(self)` L2204
+  - `is_new(self)` L2217
+  - `docstatus(self)` L2221
+  - `docstatus(self, value)` L2231
+  - `as_dict(self, no_nulls=False, no_default_fields=False, convert_dates_to_str=False, no_child_table_fields=False, no_private_properties=False)` L2237
+  - `as_json(self)` L2285
+  - `get_table_field_doctype(self, fieldname)` L2288
+  - `get_parentfield_of_doctype(self, doctype)` L2297
+  - `db_insert(self, ignore_if_duplicate=False)` — INSERT the document (with valid columns) in the database. L2301
+  - `db_update(self)` L2370
+  - `db_update_all(self)` — Raw update parent + children L2401
+  - `show_unique_validation_message(self, e)` L2409
+  - `get_field_name_by_key_name(self, key_name)` — MariaDB stores a mapping between `key_name` and `column_name`. L2427
+  - `get_label_from_fieldname(self, fieldname)` — Returns the associated label for fieldname L2455
+  - `update_modified(self)` — Update modified timestamp L2468
+  - `get_invalid_links(self, is_submittable=False)` — Returns list of invalid links and also updates fetch values if not set L2540
+  - `set_fetch_from_value(self, doctype, df, values)` L2622
+  - `throw_length_exceeded_error(self, df, max_length, value)` L2797
+  - `get_password(self, fieldname='password', raise_exception=True)` L2915
+  - `is_dummy_password(self, pwd)` L2923
+  - `precision(self, fieldname, parentfield=None)` — Returns float precision for a particular field (or get global default). L2926
+  - `get_formatted(self, fieldname, doc=None, currency=None, absolute_value=False, translated=False, format=None)` L2955
+  - `is_print_hide(self, fieldname, df=None, for_print=True)` — Returns true if fieldname is to be hidden for print. L2988
+  - `in_format_data(self, fieldname)` — Returns True if shown via Print Format::`format_data` property. L3017
+  - `reset_values_if_no_permlevel_access(self, has_access_to, high_permlevel_fields)` — If the user does not have permissions at permlevel > 0, then reset the values to original  L3027
+  - `get_value(self, fieldname)` L3057
+  - `cast(self, value, df)` L3063
+- `execute_action(__doctype, __name, __action, **kwargs)` — Execute an action on a document (called by background worker) L3114
+- `bulk_insert(doctype: str, documents: Iterable['Document'], ignore_duplicates: bool=False, chunk_size=10000)` — Insert simple Documents objects to database in bulk. L3133
+- `unlock_document(doctype: str | None=None, name: str | None=None, args=None)` [W] L3191
+
+### frappe.model.dynamic_links
+- `get_dynamic_link_map(for_delete=False)` — Build a map of all dynamically linked tables. For example, L28
+- `get_dynamic_links()` — Return list of dynamic link fields as DocField. L55
+- `fetch_distinct_link_doctypes(doctype: str, fieldname: str)` — Return all unique doctypes a dynamic link is linking against. L68
+- `invalidate_distinct_link_doctypes(doctype: str, fieldname: str, linked_doctype: str)` — If new linked doctype is discovered for a dynamic link then cache is evicted. L87
+
+### frappe.model.mapper
+- `make_mapped_doc(method: str, source_name: str, selected_children: str | None=None, args: str | None=None)` [W] — Returns the mapped document calling the given mapper method. L13
+- `map_docs(method: str, source_names: str, target_doc: Document | dict | str, args: str | None=None)` [W] — Returns the mapped document calling the given mapper method L38
+- `get_mapped_doc(from_doctype, from_docname, table_maps, target_doc=None, postprocess=None, ignore_permissions=False, ignore_child_tables=False, cached=False)` L55
+- `map_doc(source_doc, target_doc, table_map, source_parent=None)` L164
+- `map_fields(source_doc, target_doc, table_map, source_parent)` L178
+- `map_fetch_fields(target_doc, df, no_copy_fields)` L236
+- `map_child_doc(source_d, target_parent, table_map, source_parent=None)` L258
+
+### frappe.model.meta
+- `get_meta(doctype, cached=True)` L64
+- `load_meta(doctype)` L74
+- `get_table_columns(doctype)` L78
+- `load_doctype_from_file(doctype)` L82
+- **class Meta**(Document) L100
+  - `load_from_db(self)` L127
+  - `process(self)` L136
+  - `as_dict(self, no_nulls=False)` L152
+  - `get_link_fields(self)` L177
+  - `get_data_fields(self)` L180
+  - `get_phone_fields(self)` L183
+  - `get_dynamic_link_fields(self)` L186
+  - `get_select_fields(self)` L191
+  - `get_image_fields(self)` L194
+  - `get_code_fields(self)` L197
+  - `get_set_only_once_fields(self)` — Return fields with `set_only_once` set L200
+  - `get_table_fields(self)` L212
+  - `get_global_search_fields(self)` — Return list of fields with `in_global_search` set and `name` if set L215
+  - `get_valid_columns(self)` L223
+  - `get_table_field_doctype(self, fieldname)` L238
+  - `get_field(self, fieldname)` — Return docfield from meta L241
+  - `has_field(self, fieldname)` — Returns True if fieldname exists L246
+  - `get_label(self, fieldname)` — Get label of the given fieldname L251
+  - `get_translated_label(self, fieldname)` — Return the translated label of the given fieldname. L261
+  - `get_options(self, fieldname)` L268
+  - `get_link_doctype(self, fieldname)` L271
+  - `get_search_fields(self)` L280
+  - `get_fields_to_fetch(self, link_fieldname=None)` — Returns a list of docfield objects for fields whose values L288
+  - `get_list_fields(self)` L313
+  - `get_custom_fields(self)` L321
+  - `get_title_field(self)` — Return the title field of this doctype, L324
+  - `get_translatable_fields(self)` — Return all fields that are translation enabled L335
+  - `is_translatable(self, fieldname)` — Return true of false given a field L339
+  - `get_workflow(self)` L345
+  - `get_naming_series_options(self)` — Get list naming series options. L348
+  - `add_custom_fields(self)` L357
+  - `apply_property_setters(self)` — Property Setters are set via Customize Form. They override standard properties L375
+  - `add_custom_links_and_actions(self)` L422
+  - `check_if_large_table(self)` — Apply some heuristics to detect large tables. L449
+  - `init_field_caches(self)` L469
+  - `sort_fields(self)` — Sort fields on the basis of following rules (priority descending): L479
+  - `set_custom_permissions(self)` — Reset `permissions` with Custom DocPerm if exists L553
+  - `get_fieldnames_with_value(self, with_field_meta=False, with_virtual_fields=False)` L568
+  - `get_fields_to_check_permissions(self, user_permission_doctypes)` L579
+  - `get_high_permlevel_fields(self)` — Build list of fields with high perm level and all the higher perm levels defined. L595
+  - `get_permitted_fieldnames(self, parenttype=None, *, user=None, permission_type='read', with_virtual_fields=True)` — Build list of `fieldname` with read perm level and all the higher perm levels defined. L601
+  - `get_permlevel_access(self, permission_type='read', parenttype=None, *, user=None)` L645
+  - `get_permissions(self, parenttype=None)` L655
+  - `get_dashboard_data(self)` — Returns dashboard setup related to this doctype. L664
+  - `add_doctype_links(self, data)` — add `links` child table in standard link dashboard format L688
+  - `get_row_template(self)` L735
+  - `get_list_template(self)` L738
+  - `get_web_template(self, suffix='')` — Returns the relative path of the row template for this doctype L741
+  - `is_nested_set(self)` L752
+- `is_single(doctype)` L759
+- `get_parent_dt(dt)` L766
+- `set_fieldname(field_id, fieldname)` L780
+- `get_field_currency(df, doc=None)` — get currency based on DocField options and fieldvalue in doc L784
+- `get_field_precision(df, doc=None, currency=None)` — get precision based on DocField options and fieldvalue in doc L830
+- `get_precision_from_currency_format(currency: str)` — Get precision from currency format string if applicable. L845
+- `get_default_df(fieldname)` L857
+- `trim_tables(doctype=None, dry_run=False, quiet=False)` — Removes database fields that don't exist in the doctype (json or custom field). This may b L868
+- `trim_table(doctype, dry_run=True)` L897
+
+### frappe.model.naming
+- **class InvalidNamingSeriesError**(frappe.ValidationError) L38
+- **class NamingSeries**() L42
+  - `validate(self)` L52
+  - `generate_next_name(self, doc: 'Document', *, ignore_validate=False)` L75
+  - `get_prefix(self)` — Naming series stores prefix to maintain a counter in DB. This prefix can be used to update L82
+  - `get_preview(self, doc=None)` — Generate preview of naming series without using DB counters L106
+  - `update_counter(self, new_count: int)` — Warning: Incorrectly updating series can result in unusable transactions L120
+  - `get_current_value(self)` L131
+- `set_new_name(doc)` — Sets the `name` property for the document based on various rules. L136
+- `is_autoincremented(doctype: str, meta: Optional['Meta']=None)` — Checks if the doctype has autoincrement autoname set L184
+- `set_name_from_naming_options(autoname, doc)` — Get a name based on the autoname field option L196
+- `set_naming_from_document_naming_rule(doc)` — Evaluate rules based on "Document Naming Series" doctype L222
+- `set_name_by_naming_series(doc)` — Sets name by the `naming_series` property L246
+- `make_autoname(key='', doctype='', doc='', *, ignore_validate=False)` — Creates an autoname from the given key: L257
+- `parse_naming_series(parts: list[str] | str, doctype=None, doc: Optional['Document']=None, number_generator: Callable[[str, int], str] | None=None)` — Parse the naming series and get next name. L312
+- `has_custom_parser(e)` — Returns true if the naming series part has a custom parser L374
+- `determine_consecutive_week_number(datetime)` — Determines the consecutive calendar week L379
+- `getseries(key, digits)` L392
+- `revert_series_if_last(key, name, doc=None)` — Reverts the series for particular naming series: L410
+- `get_default_naming_series(doctype: str)` — get default value for `naming_series` property L465
+- `validate_name(doctype: str, name: int | str)` L476
+- `append_number_if_name_exists(doctype, value, fieldname='name', separator='-', filters=None)` L506
+
+### frappe.model.rename_doc
+- `update_document_title(*, doctype: str, docname: str, title: str | None=None, name: str | None=None, merge: bool=False, enqueue: bool=False, **kwargs)` [W] — Update the name or title of a document. Returns `name` if document was renamed, L22
+- `rename_doc(doctype: str | None=None, old: str | None=None, new: str | None=None, force: bool=False, merge: bool=False, ignore_permissions: bool=False, ignore_if_exists: bool=False, show_alert: bool=True, rebuild_search: bool=True, doc: Document | None=None, validate: bool=True)` — Rename a doc(dt, old) to doc(dt, new) and update all linked fields of type "Link". L108
+- `update_assignments(old: str, new: str, doctype: str)` L224
+- `update_user_settings(old: str, new: str, link_fields: list[dict])` — Update the user settings of all the linked doctypes while renaming. L248
+- `update_customizations(old: str, new: str)` L287
+- `update_attachments(doctype: str, old: str, new: str)` L291
+- `rename_versions(doctype: str, old: str, new: str)` L300
+- `rename_eps_records(doctype: str, old: str, new: str)` L308
+- `rename_parent_and_child(doctype: str, old: str, new: str, meta: 'Meta')` L316
+- `update_autoname_field(doctype: str, new: str, meta: 'Meta')` L323
+- `validate_rename(doctype: str, old: str, new: str, meta: 'Meta', merge: bool, force: bool=False, ignore_permissions: bool=False, ignore_if_exists: bool=False, save_point=False, old_doc: Document | None=None)` L331
+- `rename_doctype(doctype: str, old: str, new: str)` L394
+- `update_child_docs(old: str, new: str, meta: 'Meta')` L405
+- `update_link_field_values(link_fields: list[dict], old: str, new: str, doctype: str)` L415
+- `get_link_fields(doctype: str)` L452
+- `skip_dropped_doctypes(fields: list[dict])` L507
+- `update_options_for_fieldtype(fieldtype: str, old: str, new: str)` L518
+- `get_select_fields(old: str, new: str)` — get select type fields where doctype's name is hardcoded as L550
+- `update_select_field_values(old: str, new: str)` L600
+- `update_parenttype_values(old: str, new: str)` L627
+- `rename_dynamic_links(doctype: str, old: str, new: str)` L659
+- `bulk_rename(doctype: str, rows: list[list] | None=None, via_console: bool=False)` — Bulk rename documents L681
+
+### frappe.model.sync
+- `sync_all(force=0, reset_permissions=False)` L40
+- `sync_for(app_name, force=0, reset_permissions=False)` L51
+- `get_doc_files(files, start_path)` — walk and sync all doctypes and pages L125
+- `remove_orphan_doctypes()` — Find and remove any orphaned doctypes. L143
+
+### frappe.model.utils
+- `set_default(doc, key)` — Set is_default property of given doc and unset all others filtered by given key. L27
+- `set_field_property(filters, key, value)` — utility set a property in all fields of a particular type L39
+- **class InvalidIncludePath**(frappe.ValidationError) L54
+- `render_include(content)` — render {% raw %}{% include "app/path/filename" %}{% endraw %} in js file L58
+- `get_fetch_values(doctype, fieldname, value)` — Returns fetch value dict for the given object L94
+- `is_virtual_doctype(doctype: str)` L140
+- `is_single_doctype(doctype: str)` L147
+
+### frappe.model.utils.link_count
+- `notify_link_count(doctype, name)` — updates link count for given document L37
+- `flush_local_link_count()` — flush from local before ending request L50
+- `update_link_count()` — increment link count in the `idx` column for the given document L73
+
+### frappe.model.utils.rename_doc
+- `update_linked_doctypes(doctype: str, docname: str, linked_to: str, value: str, ignore_doctypes: list | None=None)` — linked_doctype_info_list = list formed by get_fetch_fields() function L10
+- `get_fetch_fields(doctype: str, linked_to: str, ignore_doctypes: list | None=None)` — doctype = Master DocType in which the changes are being made L32
+
+### frappe.model.utils.rename_field
+- `rename_field(doctype, old_fieldname, new_fieldname, validate=True)` — This functions assumes that doctype is already synced L11
+- `update_reports(doctype, old_fieldname, new_fieldname)` L59
+- `update_users_report_view_settings(doctype, ref_fieldname, new_fieldname)` L127
+- `update_property_setters(doctype, old_fieldname, new_fieldname)` L150
+- `update_user_settings(doctype, old_fieldname, new_fieldname)` L164
+
+### frappe.model.utils.user_settings
+- `get_user_settings(doctype, for_update=False)` L13
+- `update_user_settings(doctype, user_settings, for_update=False)` — update user settings in cache L30
+- `sync_user_settings()` — Sync from cache to database (called asynchronously via the browser) L47
+- `save(doctype: str, user_settings: str)` [W] L67
+- `get(doctype: str)` [W] L74
+- `update_user_settings_data(user_setting, fieldname, old, new, condition_fieldname=None, condition_values=None)` L78
+
+### frappe.model.virtual_doctype
+- **class VirtualDoctype**(Protocol) L10
+  - `get_list(args)` — Similar to reportview.get_list L24
+  - `get_count(args)` — Similar to reportview.get_count, return total count of documents on listview. L29
+  - `get_stats(args)` — Similar to reportview.get_stats, return sidebar stats. L34
+  - `db_insert(self, *args, **kwargs)` — Serialize the `Document` object and insert it in backend. L40
+  - `load_from_db(self)` — Using self.name initialize current document from backend data. L44
+  - `db_update(self, *args, **kwargs)` — Serialize the `Document` object and update existing document in backend. L50
+  - `delete(self, *args, **kwargs)` — Delete the current document from backend L54
+- `validate_controller(doctype: str)` L59
+
+### frappe.model.workflow
+- **class WorkflowStateError**(frappe.ValidationError) L17
+- **class WorkflowTransitionError**(frappe.ValidationError) L21
+- **class WorkflowPermissionError**(frappe.ValidationError) L25
+- `get_workflow_name(doctype)` L29
+- `get_transitions(doc: Union['Document', str, dict], workflow: 'Workflow'=None, raise_exception: bool=False)` [W] — Return list of possible transitions for the given doc L39
+- `get_workflow_safe_globals()` L75
+- `is_transition_condition_satisfied(transition, doc)` L91
+- `apply_workflow(doc: 'Document | str | dict', action: str)` [W] — Allow workflow action on the current doc L99
+- `run_workflow_transition(doc: 'Document | str | dict', action: str)` — Apply `action` to `doc` and return the document, without masking fields the user cannot re L104
+- `can_cancel_document(doctype: str)` [W] L163
+- `validate_workflow(doc)` — Validate Workflow State and Transition for the current user. L175
+- `get_workflow(doctype)` L226
+- `has_approval_access(user, doc, transition)` L230
+- `get_workflow_state_field(workflow_name)` L234
+- `send_email_alert(workflow_name)` L238
+- `get_workflow_field_value(workflow_name, field)` L242
+- `bulk_workflow_approval(docnames: str, doctype: str, action: str)` [W] L247
+- `print_workflow_log(messages, title, doctype, indicator)` L318
+- `get_common_transition_actions(docs: 'str | list[dict[str, Any] | Document]', doctype: str)` [W] L341
+- `show_progress(docnames, message, i, description)` L365
+- `set_workflow_state_on_action(doc, workflow_name, action)` L371

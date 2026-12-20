@@ -1,0 +1,127 @@
+# API: root
+
+### frappe
+- `N_(msg: str, context: str | None=None)` — Mark a string for translation extraction without translating it. L139
+- `as_unicode(text, encoding: str='utf-8')` — Convert to unicode if required. L161
+- `set_user_lang(user: str, user_language: str | None=None)` — Guess and set user language for the session. `frappe.local.lang` L173
+- `init(site: str, sites_path: str='.', new_site: bool=False, force=False)` — Initialize frappe for the current site. Reset thread locals `frappe.local` L200
+- `connect(site: str | None=None, db_name: str | None=None, set_admin_as_user: bool=True)` — Connect to site database instance. L273
+- `connect_replica()` L301
+- `get_site_config(sites_path: str | None=None, site_path: str | None=None)` — Returns `site_config.json` combined with `sites/common_site_config.json`. L334
+- `get_common_site_config(sites_path: str | None=None)` — Returns common site config as dictionary. L393
+- `get_conf(site: str | None=None)` L412
+- **class init_site**() L421
+- `destroy()` — Closes connection and releases werkzeug local. L434
+- `setup_redis_cache_connection()` — Defines `frappe.cache` as `RedisWrapper` instance L442
+- `get_traceback(with_context: bool=False)` — Returns error traceback. L452
+- `errprint(msg: str)` — Log error. This is sent back as `exc` in response. L459
+- `print_sql(enable: bool=True)` L470
+- `log(msg: str)` — Add to `debug_log` L474
+- `msgprint(msg: str, title: str | None=None, raise_exception: bool | type[Exception] | Exception=False, as_table: bool=False, as_list: bool=False, indicator: Literal['blue', 'green', 'orange', 'red', 'yellow'] | None=None, alert: bool=False, primary_action: str | None=None, is_minimizable: bool=False, wide: bool=False, *, realtime=False)` — Print a message to the user (via HTTP response). L491
+- `clear_messages()` L588
+- `get_message_log()` L592
+- `clear_last_message()` L596
+- `throw(msg: str, exc: type[Exception] | Exception=ValidationError, title: str | None=None, is_minimizable: bool=False, wide: bool=False, as_list: bool=False, primary_action=None)` — Throw execption and show message (`msgprint`). L601
+- `create_folder(path, with_init=False)` — Create a folder in the given path and add an `__init__.py` file (optional). L632
+- `set_user(username: str)` — Set current user. L646
+- `get_user()` L662
+- `get_roles(username=None)` — Returns roles of current user. L670
+- `get_request_header(key, default=None)` — Return HTTP request header. L679
+- `sendmail(recipients=None, sender='', subject='No Subject', message='No Message', as_markdown=False, delayed=True, reference_doctype=None, reference_name=None, unsubscribe_method=None, unsubscribe_params=None, unsubscribe_message=None, add_unsubscribe_link=1, attachments=None, content=None, doctype=None, name=None, reply_to=None, queue_separately=False, cc=None, bcc=None, message_id=None, in_reply_to=None, send_after=None, expose_recipients=None, send_priority=1, communication=None, retry=1, now=None, read_receipt=None, is_notification=False, inline_images=None, template=None, args=None, header=None, print_letterhead=False, with_container=False, email_read_tracker_url=None, x_priority: Literal[1, 3, 5]=3, email_headers=None, redact_message_after_send=False, auto_submitted=None)` — Send email using user's default **Email Account** or global default **Email Account**. L687
+- `whitelist(allow_guest=False, xss_safe=False, methods=None, rate_limit=None)` — Decorator for whitelisting a function and making it accessible via HTTP. L834
+- `is_whitelisted(method)` L891
+- `read_only()` L909
+- `write_only()` L933
+- `only_for(roles: list[str] | tuple[str] | str, message=False)` — Raises `frappe.PermissionError` if the user does not have any of the permitted roles. L960
+- `get_domain_data(module)` L986
+- `clear_cache(user: str | None=None, doctype: str | None=None)` — Clear **User**, **DocType** or global cache. L1000
+- `only_has_select_perm(doctype, user=None, ignore_permissions=False)` L1041
+- `has_permission(doctype=None, ptype='read', doc=None, user=None, throw=False, *, parent_doctype=None, debug=False, ignore_share_permissions=False)` — Returns True if the user has permission `ptype` for given `doctype` or `doc` L1053
+- `has_website_permission(doc=None, ptype='read', user=None, verbose=False, doctype=None)` — Raises `frappe.PermissionError` if not permitted. L1101
+- `is_table(doctype: str)` — Returns True if `istable` property (indicating child Table) is set for given DocType. L1140
+- `get_precision(doctype: str, fieldname: str, currency: str | None=None, doc: Optional['Document']=None)` — Get precision for a given field L1150
+- `generate_hash(txt: str | None=None, length: int=56)` — Generate random hash using best available randomness source. L1159
+- `reset_metadata_version()` — Reset `metadata_version` (Client (Javascript) build ID) hash. L1170
+- `new_doc(doctype: str, *, parent_doc: Optional['Document']=None, parentfield: str | None=None, as_dict: bool=False, **kwargs)` — Returns a new document of the given DocType with defaults set. L1177
+- `set_value(doctype, docname, fieldname, value=None)` — Set document value. Calls `frappe.client.set_value` L1201
+- `get_cached_doc(*args, **kwargs)` L1208
+- `can_cache_doc(args)` — Determine if document should be cached based on get_doc params. L1228
+- `get_document_cache_key(doctype: str, name: str)` L1245
+- `clear_document_cache(doctype: str, name: str | None=None)` L1249
+- `get_cached_value(doctype: str, name: str, fieldname: str='name', as_dict: bool=False)` L1268
+- `get_doc(document: 'Document', /)` L1291
+- `get_doc(doctype: str, /)` — Retrieve Single DocType from DB, doctype must be positional argument. L1296
+- `get_doc(doctype: str, name: str, /, *, for_update: bool | None=None)` — Retrieve DocType from DB, doctype and name must be positional argument. L1302
+- `get_doc(**kwargs: dict)` — Initialize document from kwargs. L1308
+- `get_doc(documentdict: dict)` — Create document from dict. L1315
+- `get_doc(*args, **kwargs)` — Return a `frappe.model.document.Document` object of the given type and name. L1321
+- `get_single_value(setting: str, fieldname: str, /, *, as_dict: bool=False)` — Return the cached value associated with the given fieldname from single DocType. L1342
+- `get_last_doc(doctype, filters=None, order_by='creation desc', *, for_update=False)` — Get last created document of this type. L1351
+- `get_single(doctype)` — Return a `frappe.model.document.Document` object of the given Single doctype. L1360
+- `get_meta(doctype, cached=True)` — Get `frappe.model.meta.Meta` instance of given doctype name. L1365
+- `get_meta_module(doctype)` L1372
+- `delete_doc(doctype: str | None=None, name: str | None=None, force: bool=False, ignore_doctypes: list[str] | None=None, for_reload: bool=False, ignore_permissions: bool=False, flags: None=None, ignore_on_trash: bool=False, ignore_missing: bool=True, delete_permanently: bool=False)` — Delete a document. Calls `frappe.model.delete_doc.delete_doc`. L1378
+- `delete_doc_if_exists(doctype, name, force=0)` — Delete document if exists. L1415
+- `reload_doctype(doctype, force=False, reset_permissions=False)` — Reload DocType from model (`[module]/[doctype]/[name]/[name].json`) files. L1420
+- `reload_doc(module: str, dt: str | None=None, dn: str | None=None, force: bool=False, reset_permissions: bool=False)` — Reload Document from model (`[module]/[doctype]/[name]/[name].json`) files. L1431
+- `rename_doc(doctype: str, old: str, new: str, force: bool=False, merge: bool=False, *, ignore_if_exists: bool=False, show_alert: bool=True, rebuild_search: bool=True)` [W] — Renames a doc(dt, old) to doc(dt, new) and updates all linked fields of type "Link" L1452
+- `get_module(modulename)` — Returns a module object for given Python module name using `importlib.import_module`. L1483
+- `scrub(txt: str)` — Returns sluggified string. e.g. `Sales Order` becomes `sales_order`. L1488
+- `unscrub(txt: str)` — Returns titlified string. e.g. `sales_order` becomes `Sales Order`. L1493
+- `get_module_path(module, *joins)` — Get the path of the given module name. L1498
+- `get_app_path(app_name, *joins)` — Return path of given app. L1509
+- `get_app_source_path(app_name, *joins)` — Return source path of given app. L1517
+- `get_site_path(*joins)` — Return path of current site. L1525
+- `get_pymodule_path(modulename, *joins)` — Return path of given Python module name. L1534
+- `get_module_list(app_name)` — Get list of modules for given all via `app/modules.txt`. L1547
+- `get_all_apps(with_internal_apps=True, sites_path=None)` — Get list of all apps via `sites/apps.txt`. L1552
+- `get_installed_apps(*, _ensure_on_bench=False)` — Get list of installed apps in current site. L1572
+- `get_doc_hooks()` — Return hooked methods for given doc. Expand the dict tuple if required. L1593
+- `get_hooks(hook: str | None=None, default: Any | None='_KEEP_DEFAULT_LIST', app_name: str | None=None)` — Get hooks via `app/hooks.py` L1633
+- `append_hook(target, key, value)` — appends a hook to the the target dict. L1655
+- `setup_module_map(include_all_apps: bool=True)` — Function to rebuild map of all modules L1676
+- `get_file_items(path, raise_not_found=False, ignore_empty_lines=True)` — Returns items from text file as a list. Ignores empty lines. L1718
+- `get_file_json(path)` — Read a file and return parsed JSON object. L1735
+- `read_file(path, raise_not_found=False, as_base64=False)` — Open a file and return its content as Unicode or Base64 string. L1741
+- `get_attr(method_string: str)` — Get python method object from its name. L1763
+- `call(fn: str | Callable, *args, **kwargs)` — Call a function and match arguments. L1774
+- `get_newargs(fn: Callable, kwargs: dict[str, Any])` — Remove any kwargs that are not supported by the function. L1787
+- `make_property_setter(args, ignore_validate=False, validate_fields_for_doctype=True, is_system_generated=True, *, module=None)` — Create a new **Property Setter** (for overriding DocType and DocField properties). L1823
+- `import_doc(path)` — Import a file using Data Import. L1879
+- `copy_doc(doc: 'Document', ignore_no_copy: bool=True)` — No_copy fields also get copied. L1886
+- `respond_as_web_page(title, html, success=None, http_status_code=None, context=None, indicator_color=None, primary_action='/', primary_label=None, fullpage=False, width=None, template='message')` — Send response as a web page with a message rather than JSON. Used to show permission error L1925
+- `redirect(url)` — Raise a 301 redirect to url L1983
+- `redirect_to_message(title, html, http_status_code=None, context=None, indicator_color=None)` — Redirects to /message?id=random L1991
+- `build_match_conditions(doctype, as_condition=True)` — Return match (User permissions) for given doctype as list or SQL. L2022
+- `get_list(doctype, *args, **kwargs)` — List database query via `frappe.model.db_query`. Will also check for permissions. L2029
+- `get_all(doctype, *args, **kwargs)` — List database query via `frappe.model.db_query`. Will **not** check for permissions. L2052
+- `get_value(*args, **kwargs)` — Returns a document property or list of properties. L2077
+- `as_json(obj: dict | list, indent=1, separators=None, ensure_ascii=True)` L2092
+- `are_emails_muted()` L2120
+- `get_test_records(doctype)` — Returns list of objects from `test_records.json` in the given doctype's folder. L2124
+- `format_value(*args, **kwargs)` — Format value with given field properties. L2138
+- `format(*args, **kwargs)` — Format value with given field properties. L2148
+- `attach_print(doctype, name, file_name=None, print_format=None, style=None, html=None, doc=None, lang=None, print_letterhead=True, password=None, letterhead=None)` L2158
+- `publish_progress(*args, **kwargs)` — Show the user progress for a long request L2227
+- `publish_realtime(*args, **kwargs)` — Publish real-time updates L2241
+- `local_cache(namespace, key, generator, regenerate_if_none=False)` — A key value store for caching within a request L2257
+- `enqueue(*args, **kwargs)` — Enqueue method to be executed using a background worker L2278
+- `task(**task_kwargs)` L2295
+- `enqueue_doc(*args, **kwargs)` — Enqueue method to be executed using a background worker L2303
+- `get_doctype_app(doctype)` L2319
+- `logger(module=None, with_more_info=False, allow_site=True, filter=None, max_size=100000, file_count=20)` — Returns a python logger that uses StreamHandler L2331
+- `get_desk_link(doctype, name, show_title_with_name=False, open_in_new_tab=False)` L2345
+- `bold(text)` L2371
+- `safe_eval(code, eval_globals=None, eval_locals=None)` — A safer `eval` L2375
+- `get_website_settings(key)` L2383
+- `get_system_settings(key: str)` — Return the value associated with the given `key` from System Settings DocType. L2394
+- `get_active_domains()` L2406
+- `get_version(doctype, name, limit=None, head=False, raise_err=True)` — Returns a list of version information of a given DocType. L2412
+- `is_setup_complete()` L2463
+- `ping()` [W guest] L2481
+- `safe_encode(param, encoding='utf-8')` L2485
+- `safe_decode(param, encoding='utf-8', fallback_map: dict | None=None)` — Method to safely decode data into a string L2493
+- `parse_json(val)` L2514
+- `mock(type, size=1, locale='en')` L2520
+- `validate_and_sanitize_search_inputs(fn)` L2537
+- `override_whitelisted_method(original_method: str)` — Return the last override or the original whitelisted method. L2564

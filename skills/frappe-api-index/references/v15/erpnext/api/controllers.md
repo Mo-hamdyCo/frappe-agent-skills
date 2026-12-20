@@ -1,0 +1,797 @@
+# API: controllers
+
+### erpnext.controllers.accounts_controller
+- **class AccountMissingError**(frappe.ValidationError) L97
+- **class InvalidQtyError**(frappe.ValidationError) L101
+- **class AccountsController**(TransactionBase) L131
+  - `get_print_settings(self)` L135
+  - `company_currency(self)` L149
+  - `onload(self)` L155
+  - `before_insert(self)` L172
+  - `clear_clearance_date_on_amend(self)` — Drop the bank reconciliation clearance date copied over while amending. L175
+  - `remove_bundle_for_non_stock_invoices(self)` L192
+  - `ensure_supplier_is_not_blocked(self)` L203
+  - `get_supplier_hold_scope(self)` — Return the Hold Type that blocks this document and the suppliers it applies to. L215
+  - `validate_against_voucher_outstanding(self)` L238
+  - `validate(self)` L279
+  - `validate_company_linked_addresses(self)` L384
+  - `is_drop_ship(items)` L427
+  - `validate_price_list(self)` L430
+  - `set_default_letter_head(self)` L477
+  - `init_internal_values(self)` L481
+  - `before_cancel(self)` L491
+  - `on_trash(self)` L582
+  - `remove_serial_and_batch_bundle(self)` L615
+  - `validate_company_in_accounting_dimension(self)` L630
+  - `validate_company(self, dimension_list, child=None)` L647
+  - `validate_party_address_and_contact(self)` L663
+  - `validate_party_address(self, party, party_type, billing_address, shipping_address=None)` L681
+  - `validate_party_contact(self, party, party_type)` L693
+  - `validate_return_against_account(self)` L703
+  - `validate_deferred_income_expense_account(self)` L718
+  - `validate_auto_repeat_subscription_dates(self)` L739
+  - `clear_stale_deferred_fields(self)` L743
+  - `validate_deferred_start_and_end_date(self)` L760
+  - `validate_invoice_documents_schedule(self)` L780
+  - `validate_non_invoice_documents_schedule(self)` L801
+  - `validate_all_documents_schedule(self)` L806
+  - `shift_service_dates(self, reference_doc, auto_repeat_doc)` — Move item service dates into the new invoice period (used by Auto Repeat). L812
+  - `before_print(self, settings=None)` L858
+  - `set_missing_terms(self, raise_exception=True)` L885
+  - `set_missing_terms_for_display(self)` — Render missing terms to show or print, leaving them empty if they cannot be rendered. L907
+  - `calculate_paid_amount(self)` L922
+  - `set_missing_values(self, for_validate=False)` L948
+  - `calculate_taxes_and_totals(self)` L955
+  - `validate_date_with_fiscal_year(self)` L969
+  - `validate_party_accounts(self)` L986
+  - `validate_inter_company_reference(self)` L1009
+  - `validate_inter_company_currency(self)` L1035
+  - `validate_internal_transaction(self)` L1052
+  - `validate_internal_transaction_based_on_voucher_type(self)` L1065
+  - `validate_line_items(self, ref_dt, ref_dn_field, ref_link_field)` L1086
+  - `disable_pricing_rule_on_internal_transfer(self)` L1139
+  - `disable_tax_included_prices_for_internal_transfer(self)` L1147
+  - `validate_due_date(self)` L1163
+  - `set_price_list_currency(self, buying_or_selling)` L1187
+  - `set_missing_item_details(self, for_validate=False)` — set missing item values L1227
+  - `apply_pricing_rule_on_items(self, item, pricing_rule_args)` L1375
+  - `set_pricing_rule_details(self, item_row, args)` L1421
+  - `set_taxes(self)` L1437
+  - `is_pos_profile_changed(self)` L1452
+  - `set_taxes_and_charges(self)` L1460
+  - `append_taxes_from_master(self, tax_master_doctype=None)` L1482
+  - `append_taxes_from_item_tax_template(self)` L1489
+  - `get_tax_row(self, account_head)` L1521
+  - `set_other_charges(self)` L1526
+  - `validate_enabled_taxes_and_charges(self)` L1530
+  - `validate_tax_account_company(self)` L1537
+  - `get_gl_dict(self, args, account_currency=None, item=None)` — this method populates the common properties of a gl entry record L1549
+  - `get_voucher_subtype(self)` L1646
+  - `get_value_in_transaction_currency(self, account_currency, gl_dict, field)` L1675
+  - `validate_zero_qty_for_return_invoices_with_stock(self)` L1681
+  - `is_stock_receipt(self)` — Whether this document receives material into a warehouse. L1693
+  - `validate_qty_is_not_zero(self)` L1699
+  - `validate_account_currency(self, account, account_currency=None)` L1716
+  - `clear_unallocated_advances(self, childtype, parentfield)` L1728
+  - `apply_shipping_rule(self)` [W] L1739
+  - `get_shipping_address(self)` — Returns Address object from shipping address fields if present L1745
+  - `set_advances(self)` [W] — Returns list of advances against Account, Party, Reference L1760
+  - `get_advance_entries(self, include_unallocated=True)` L1813
+  - `validate_party_account_company(self, fieldname: str)` — Advances are looked up by this account, so it must belong to the document's company. L1863
+  - `is_inclusive_tax(self)` L1884
+  - `should_show_taxes_as_table_in_print(self)` L1894
+  - `validate_advance_entries(self)` L1897
+  - `set_advance_gain_or_loss(self)` L1916
+  - `make_precision_loss_gl_entry(self, gl_entries)` L1934
+  - `gain_loss_journal_already_booked(self, gain_loss_account, exc_gain_loss, ref2_dt, ref2_dn, ref2_detail_no)` — Check if gain/loss is booked L1965
+  - `make_exchange_gain_loss_journal(self, args: dict | None=None, dimensions_dict: dict | None=None)` — Make Exchange Gain/Loss journal for Invoices and Payments L2003
+  - `is_payable_account(self, reference_doctype, account)` L2164
+  - `update_against_document_in_jv(self)` — Links invoice and advance voucher: L2172
+  - `cancel_system_generated_credit_debit_notes(self)` L2240
+  - `on_cancel(self)` L2258
+  - `unlink_ref_doc_from_po(self)` L2289
+  - `update_ordered_qty_in_items(self, so_items: set[str])` L2309
+  - `get_tax_map(self)` L2329
+  - `get_amount_and_base_amount(self, item, enable_discount_accounting)` L2337
+  - `get_tax_amounts(self, tax, enable_discount_accounting)` L2363
+  - `make_discount_gl_entries(self, gl_entries, deferred_return_items=None)` L2378
+  - `validate_multiple_billing(self, ref_dt, item_ref_dn, based_on, reference_field: str | None=None)` — `reference_field` is the reference row's field to bill against, `based_on` by default. L2475
+  - `is_rejected_qty_billed_by_amount(self, based_on: str)` — Billed rejected qty has no value on the receipt, so an amount check cannot hold it. L2524
+  - `get_billing_reference_details(self, reference_names, reference_doctype, based_on)` L2536
+  - `get_reference_wise_billed_amt(self, ref_dt, item_ref_dn, based_on, reference_field: str)` — Returns Sum of Amount of L2546
+  - `get_already_billed_amount(self, reference_names, item_ref_dn, based_on)` L2599
+  - `throw_overbill_exception(self, overbilled_items, precision, based_on: str)` L2614
+  - `get_formatted_limit(self, item: frappe._dict, precision: int, based_on: str)` L2632
+  - `get_company_default(self, fieldname, ignore_validation=False)` L2638
+  - `get_stock_items(self)` L2643
+  - `get_asset_items(self)` L2653
+  - `calculate_total_advance_from_ledger(self)` L2663
+  - `set_total_advance_paid(self)` L2675
+  - `company_abbr(self)` L2691
+  - `raise_missing_debit_credit_account_error(self, party_type, party)` — Raise an error if debit to/credit to account does not exist. L2697
+  - `validate_party(self)` L2722
+  - `validate_party_specific_items(self)` L2726
+  - `get_rows_for_item_restrictions(self)` — Skip return rows that reverse a submitted row of the original document. L2753
+  - `get_party(self)` L2776
+  - `validate_currency(self)` L2799
+  - `validate_party_account_currency(self)` L2821
+  - `delink_advance_entries(self, linked_doc_name)` L2847
+  - `group_similar_items(self)` L2864
+  - `set_payment_schedule(self)` L2898
+  - `set_term_outstanding(self, term, keep_settled: bool)` L2994
+  - `get_order_details(self)` L3007
+  - `linked_order_has_payment_terms(self, po_or_so, fieldname, doctype)` L3026
+  - `all_items_have_same_po_or_so(self, po_or_so, fieldname)` L3035
+  - `linked_order_has_payment_terms_template(self, po_or_so, doctype)` L3042
+  - `linked_order_has_payment_schedule(self, po_or_so)` L3045
+  - `fetch_payment_terms_from_order(self, po_or_so, po_or_so_doctype, grand_total, base_grand_total, automatically_fetch_payment_terms)` — Fetch Payment Terms from Purchase/Sales Order on creating a new Purchase/Sales Invoice. L3048
+  - `set_due_date(self)` L3122
+  - `validate_payment_schedule_dates(self)` L3127
+  - `validate_payment_schedule_amount(self)` L3152
+  - `is_rounded_total_disabled(self)` L3205
+  - `set_inter_company_account(self)` — Set intercompany account for inter warehouse transactions L3211
+  - `is_internal_transfer(self)` — It will an internal transfer if its an internal customer and representation L3231
+  - `process_common_party_accounting(self)` L3248
+  - `get_common_party_link(self)` L3258
+  - `create_advance_and_reconcile(self, party_link)` L3267
+  - `check_conversion_rate(self)` L3372
+  - `check_finance_books(self, item, asset)` L3388
+  - `check_if_fields_updated(self, fields_to_check, child_tables)` L3399
+  - `repost_accounting_entries(self)` L3419
+  - `get_advance_payment_doctypes(self)` L3427
+  - `set_transaction_currency_and_rate_in_gl_map(self, gl_entries)` L3430
+  - `has_mapped_discount(self)` L3436
+  - `has_cash_discount(self)` L3440
+  - `clear_stale_mapped_discount_total(self)` L3443
+  - `is_discount_header_derived(self)` L3448
+  - `sync_mapped_discount_with_header(self)` L3457
+  - `is_same_transaction_side(self, source_doc)` L3469
+  - `before_mapping(self, source_doc, table_maps)` L3475
+  - `after_mapping(self, source_doc)` L3486
+  - `keep_cash_discount(self, source_doc)` L3497
+  - `has_different_discount(self, source_doc)` L3508
+  - `apply_source_discount_to_mapped_items(self, source_doc, existing_item_count)` L3519
+  - `mapped_items_only(self, existing_item_count)` L3532
+  - `move_additional_discount_to_items(self)` L3540
+  - `set_discount_amount_after_mapping(self, source_doc)` — Ensures that Additional Discount Amount is not copied repeatedly L3552
+  - `get_mapped_discount_applied(self, source_doc, reference_fieldname)` L3656
+- `get_tax_rate(account_head)` [W] L3681
+- `validate_tax_master(master_doctype)` L3693
+- `get_default_taxes_and_charges(master_doctype, tax_template=None, company=None)` [W] L3699
+- `get_taxes_and_charges(master_doctype, master_name)` [W] L3726
+- `validate_conversion_rate(currency, conversion_rate, conversion_rate_label, company)` — common validation for currency and price list currency L3755
+- `validate_taxes_and_charges(tax)` L3768
+- `validate_account_head(idx, account, company, context='')` L3793
+- `validate_account_is_not_party_account(idx: int, account: str, context: str | None=None)` L3812
+- `validate_cost_center(tax, doc)` L3823
+- `validate_inclusive_tax(tax, doc)` L3838
+- `is_deduct_with_valuation(tax)` L3868
+- `validate_deduct_with_valuation_category(taxes: list | None, allowed_account_heads: set | None=None)` L3872
+- `set_balance_in_account_currency(gl_dict, account_currency=None, conversion_rate=None, company_currency=None)` L3889
+- `get_advance_journal_entries(party_type, party, party_account, amount_field, order_doctype, order_list, include_unallocated=True)` L3913
+- `get_advance_payment_entries_for_regional(*args, **kwargs)` L3972
+- `get_advance_payment_entries(party_type, party, party_account, order_doctype, order_list=None, default_advance_account=None, include_unallocated=True, against_all_orders=False, limit=None, condition=None)` L3976
+- `get_common_query(party_type, party, party_account, default_advance_account, limit, condition)` L4033
+- `update_invoice_status()` — Updates status as Overdue for applicable invoices. Runs daily. L4121
+- `get_payment_terms(terms_template, posting_date=None, grand_total=None, base_grand_total=None, bill_date=None)` [W] L4178
+- `get_payment_term_details(term, posting_date=None, grand_total=None, base_grand_total=None, bill_date=None)` [W] L4208
+- `get_due_date(term, posting_date=None, bill_date=None)` L4259
+- `get_discount_date(term, posting_date=None, bill_date=None)` L4271
+- `get_supplier_block_status(party_name)` — Returns a dict containing the values of `on_hold`, `release_date` and `hold_type` of L4283
+- `set_child_tax_template_and_map(item, child_item, parent_doc)` L4297
+- `add_taxes_from_tax_template(child_item, parent_doc, db_insert=True)` L4317
+- `set_order_defaults(parent_doctype, parent_doctype_name, child_doctype, child_docname, trans_item)` — Returns a Sales/Purchase Order Item child item containing the default values L4348
+- `set_rate_from_price_list(p_doc, child_item, trans_item: dict)` — Price a new row sent without a rate at its price list rate, as the Update Items dialog doe L4382
+- `get_new_child_item_warehouse(p_doc, item, trans_item: dict, child_doctype: str)` — Return the warehouse picked in the Update Items dialog, else the configured default. L4418
+- `is_warehouse_required_for_new_child_item(child_doctype: str, item, trans_item: dict)` — Sales Order always needs one; buying documents only for stock rows, as in validate_stock_i L4440
+- `get_rows_with_kept_reservation(parent)` — Remaining reservations by row; Packed Item parents use None for component quantities. L4451
+- `validate_child_on_delete(row, parent, ordered_item=None)` — Check if partially transacted item (row) is being deleted. L4467
+- `update_bin_on_delete(rows, parent)` — Update bin quantities after child item rows are deleted. L4508
+- `validate_changed_uoms(parent, data, child_docname)` L4527
+- `validate_blanket_order_changes(parent, data)` L4532
+- `validate_no_linked_order(rows, parent, linked_doctype)` — Raise if a row being deleted is linked by a draft or submitted `linked_doctype` row. L4561
+- `validate_no_ordered_packed_item(rows, parent)` — Raise if a Sales Order bundle row being deleted has a packed item on a draft or submitted  L4588
+- `validate_and_delete_children(parent, data, ordered_item=None, rows_with_kept_reservation=None)` L4624
+- `update_child_qty_rate(parent_doctype: str, trans_items: str, parent_doctype_name: str, child_docname: str='items')` [W] L4668
+- `check_if_child_table_updated(child_table_before_update, child_table_after_update, fields_to_check)` L5212
+- `merge_taxes(source_taxes, target_doc)` L5224
+- `validate_regional(doc)` L5256
+- `validate_einvoice_fields(doc)` L5261
+- `update_gl_dict_with_regional_fields(doc, gl_dict)` L5266
+- `update_gl_dict_with_app_based_fields(doc, gl_dict)` L5270
+- `get_qty_in_stock_uom(item)` L5275
+
+### erpnext.controllers.buying_controller
+- **class QtyMismatchError**(ValidationError) L40
+- **class BuyingController**(SubcontractingController) L44
+  - `validate(self)` L48
+  - `set_manufacturer_part_no(self)` — As in the form, a part number left as it was follows a changed manufacturer that has one. L92
+  - `onload(self)` L120
+  - `create_package_for_transfer(self)` — Create serial and batch package for Sourece Warehouse in case of inter transfer. L135
+  - `get_component_incoming_rates(self)` L195
+  - `get_component_packages(self)` L211
+  - `make_accepted_package(self, row, package, received_batch_qty=None)` — Package of the material the row accepts. L227
+  - `get_delivered_row(self, row)` L259
+  - `get_received_batch_qty(self)` — Batch qty that the other receipts of each delivered row, net of their returns, took out of L263
+  - `get_delivered_package(self, row)` — Package of the material the delivery note put in the in-transit warehouse. L317
+  - `set_rejected_package(self, row, package, received_batch_qty=None)` — Package of the material the row rejects. L331
+  - `get_accepted_serial_nos(self, row)` L371
+  - `sync_accepted_packages(self)` — Keep the package of a row in the shape its own entry needs. L381
+  - `get_rejected_serial_nos(self, row)` L428
+  - `set_rate_for_standalone_debit_note(self)` L441
+  - `get_standalone_debit_note_exchange_rate(self)` L481
+  - `get_standalone_debit_note_conversion_factor(row)` — Factor of the row's UOM, as its UOM and stock UOM are set from the item only later. L489
+  - `set_missing_values(self, for_validate=False)` L509
+  - `set_transaction_date_exchange_rate(self)` — Replace the exchange rate mapped from a Purchase Order with the posting date rate. L547
+  - `set_supplier_from_item_default(self)` L561
+  - `validate_stock_or_nonstock_items(self)` L576
+  - `validate_deduct_with_valuation_taxes(self)` L581
+  - `get_deduct_with_valuation_source_names(self)` L586
+  - `get_deduct_with_valuation_heads_from_source(self)` L594
+  - `update_tax_category(self, msg)` L614
+  - `validate_asset_return(self)` L625
+  - `validate_assets_left_after_return(self)` L648
+  - `get_returned_asset_qty(self, detail_field)` L675
+  - `get_qty_kept_after_return(self, detail_field, returned_qty)` L684
+  - `get_asset_items(self)` L712
+  - `set_landed_cost_voucher_amount(self)` L718
+  - `get_landed_cost_by_receipt_row(self)` L726
+  - `validate_from_warehouse(self)` L739
+  - `set_supplier_address(self)` L753
+  - `set_total_in_words(self)` L767
+  - `update_valuation_rate(self, reset_outgoing_rate=True)` — item_tax_amount is the total tax amount applied on that item L786
+  - `get_valuation_charge_basis(self, rows)` — What each row spreads valuation charges over: its net amount, else its qty. When no row ac L873
+  - `get_uncharged_receipt_rows(self, rows)` — Receipt rows whose rejected stock carried no charge: they accepted qty or got none. L893
+  - `get_rejected_valuation_rate(self, row)` L902
+  - `get_valued_stock_qty(self, row)` — Stock qty the net amount of the row was billed for, which is what its valuation spreads L911
+  - `set_incoming_rate(self)` — Override item rate with incoming rate for internal stock transfer L919
+  - `set_sales_incoming_rate_for_internal_transfer(self)` — Set incoming rate from the sales transaction against which the L964
+  - `validate_for_subcontracting(self)` L1016
+  - `set_qty_as_per_stock_uom(self)` L1035
+  - `validate_purchase_return(self)` L1060
+  - `set_received_qty(self)` L1065
+  - `validate_accepted_rejected_qty(self)` L1077
+  - `validate_negative_quantity(self, item_row, field_list)` L1089
+  - `check_for_on_hold_or_closed_status(self, ref_doctype, ref_fieldname)` L1104
+  - `get_internal_transfer_qty(self, row)` L1108
+  - `is_internal_receipt(self)` L1114
+  - `get_accepted_stock_qty(self, row)` — Accepted qty in the stock UOM. A return takes back no more than its receipt row put in the L1117
+  - `keeps_transit_package(self, row)` — An internal transfer row that rejects nothing keeps the package of the in-transit warehous L1126
+  - `get_source_warehouse_qty(self, row, accepted_qty)` — Stock qty the row takes out of the source warehouse. An internal receipt takes no more tha L1130
+  - `is_capped_in_transit(self, row)` — Whether the row moves the stock of a delivered row through transit. A row with a package i L1154
+  - `get_qty_left_to_return(self, row)` — Stock qty the returned receipt row took out of transit that its other returns have not put L1165
+  - `get_qty_left_in_transit(self, row)` — Stock qty the delivered row put in transit that its other receipts, net of their returns,  L1194
+  - `get_other_receipts_of_delivered_row(self, row)` — Unrounded stock qty the other receipts of the delivered row and their returns received, an L1209
+  - `get_posted_qty(self, voucher_detail_no, warehouse, outward, cancelled=False)` — Qty of the row's entry out of or into the warehouse; a row can have both when rejected sto L1252
+  - `get_received_stock_qty(self, row, accepted_qty)` — Accepted stock qty, plus the rejected stock qty when rejected stock leaves the source ware L1267
+  - `get_accepted_warehouse_package(self, row, type_of_transaction, via_landed_cost_voucher)` — Package for the entry into the accepted warehouse, which is the package of the row itself L1277
+  - `get_submitted_package(self, row, warehouse)` L1292
+  - `get_source_warehouse_reversal_package(self, row, package)` L1299
+  - `get_source_warehouse_package(self, row, package)` L1311
+  - `get_package_of_source_warehouse(self, row)` L1330
+  - `get_returned_source_package(self, row)` L1344
+  - `update_stock_ledger(self, allow_negative_stock=False, via_landed_cost_voucher=False)` L1357
+  - `get_package_for_target_warehouse(self, item, warehouse=None, type_of_transaction=None, via_landed_cost_voucher=None)` L1498
+  - `update_ordered_and_reserved_qty(self)` L1524
+  - `on_submit(self)` L1547
+  - `on_cancel(self)` L1557
+  - `validate_budget(self)` L1572
+  - `process_fixed_asset(self)` L1590
+  - `auto_make_assets(self, asset_items)` L1598
+  - `make_asset(self, row, accounting_dimensions, is_grouped_asset=False)` L1657
+  - `update_fixed_asset(self, field, delete_asset=False)` L1704
+  - `delete_linked_asset(self)` L1746
+  - `validate_schedule_date(self)` L1753
+  - `validate_items(self)` L1775
+- `get_asset_item_details(asset_items)` L1786
+- `validate_item_type(doc, fieldname, message)` L1798
+- `update_regional_item_valuation_rate(doc)` L1834
+- `get_stock_qty(row, qty)` — Qty of a row in the stock UOM, rounded as the stock ledger posts it. L1838
+- `get_posted_stock_qty_by_row(row_names, warehouses)` — Stock qty each row's entries moved in the warehouses. L1843
+- `get_transit_amount(row, qty)` — Value of qty of an internal transfer row at its transit rate, as the stock ledger moves it L1857
+- `get_linked_asset_qty(detail_field, details, exclude_asset=None)` L1862
+- `get_stock_qty_status_args(round_total=True)` — Status updater args that add up rows' stock qty. When rows round their stock qty, add up q L1875
+- `get_received_stock_qty_status_args()` — Status updater args that add up receipts' stock qty. A receipt rounds the stock qty of eac L1884
+- `rounds_stock_qty(row)` — Whether set_qty_as_per_stock_uom rounds the stock qty of a purchase row. L1890
+- `get_returned_stock_qty_status_args()` — Status updater args that add up the received stock qty of a receipt's returns. Add up qty  L1898
+- `rounds_received_stock_qty(row)` — Whether a receipt row stores its received stock qty rounded: a stock or asset row rounds i L1907
+
+### erpnext.controllers.item_variant
+- **class ItemVariantExistsError**(frappe.ValidationError) L17
+- **class InvalidItemAttributeValueError**(frappe.ValidationError) L21
+- **class ItemTemplateCannotHaveStock**(frappe.ValidationError) L25
+- `get_variant(template: str, args: dict | str | None=None, variant: str | None=None, manufacturer: str | None=None, manufacturer_part_no: str | None=None)` [W] — Validates Attributes and their Values, then looks for an exactly L30
+- `make_variant_based_on_manufacturer(template, manufacturer, manufacturer_part_no)` — Make and return a new variant based on manufacturer and L63
+- `get_manufacturer_variant(template, manufacturer, manufacturer_part_no)` L99
+- `validate_item_variant_attributes(item, args=None)` L118
+- `validate_is_incremental(numeric_attribute, attribute, value, item)` L140
+- `get_attribute_value_renames(item_attribute)` — Return old to new attribute value mappings for renamed Item Attribute Value rows. L177
+- `update_variant_attribute_values(item_attribute)` — Propagate renamed Item Attribute Values to Item Variant Attribute on variant items. L196
+- `get_attribute_abbr_renames(item_attribute)` — Return the (current) attribute values whose abbreviation was renamed, mapped to the old on L224
+- `update_variant_item_codes_for_abbr_renames(item_attribute)` — Rebuild item_code/item_name of variant Items affected by a renamed Item Attribute abbrevia L243
+- `rename_variant_item_code(variant_name, old_abbrs=None)` — Recompute a variant's item_code/item_name from its template and current attribute abbrevia L264
+- `validate_item_attribute_value(attributes_list, attribute, attribute_value, item, from_variant=True)` L289
+- `get_attribute_values(item)` L320
+- `find_variant(template, args, variant_item_code=None)` L342
+- `create_variant(item, args, use_template_image=False)` [W] L365
+- `enqueue_multiple_variant_creation(item, args, use_template_image=False)` [W] L397
+- `create_multiple_variants(item, args, use_template_image=False)` L428
+- `generate_keyed_value_combinations(args)` — From this: L448
+- `copy_attributes_to_variant(item, variant)` L503
+- `make_variant_item_code(template_item_code, template_item_name, variant)` — Uses template's item code and abbreviations to make variant's item code L555
+- `get_variant_code(template_item_code, attributes, abbr_overrides)` L565
+- `get_variant_abbreviations(attributes, abbr_overrides=None)` L570
+- `get_attribute_abbreviation(attr)` L588
+- `create_variant_doc_for_quick_entry(template, args)` [W] L608
+
+### erpnext.controllers.linked_company_permission
+- **class CompanyLink**(NamedTuple) L17
+- `get_permission_query_conditions(user=None, doctype=None)` L46
+- `has_permission(doc, ptype=None, user=None)` L58
+- `get_linked_documents(doc, links, ptype)` L73
+- `get_allowed_companies(user, doctype)` L90
+- `is_other_company(doctype, name, allowed_companies)` L97
+- `get_link_condition(doctype, link, companies)` L102
+
+### erpnext.controllers.mapper
+- `get_qty_already_mapped(target_doc, ref_field: str, qty_field: str='qty')` — Return a map: {source row name: qty} of rows already mapped into the target document. L8
+
+### erpnext.controllers.print_settings
+- `set_print_templates_for_item_table(doc, settings)` L5
+- `set_print_templates_for_taxes(doc, settings)` L32
+- `format_columns(display_columns, compact_fields)` L48
+
+### erpnext.controllers.queries
+- `employee_query(doctype, txt, searchfield, start, page_len, filters, reference_doctype: str | None=None, ignore_user_permissions: bool=False)` [W] L29
+- `has_ignored_field(reference_doctype, doctype)` L77
+- `lead_query(doctype, txt, searchfield, start, page_len, filters)` [W] L99
+- `tax_account_query(doctype, txt, searchfield, start, page_len, filters)` [W] L135
+- `item_query(doctype, txt, searchfield, start, page_len, filters, as_dict=False)` [W] L182
+- `bom(doctype, txt, searchfield, start, page_len, filters)` [W] L265
+- `get_project_name(doctype: str, txt: str, searchfield: str, start: int, page_len: int, filters: dict | None=None)` [W] L297
+- `get_delivery_notes_to_be_billed(doctype: str, txt: str, searchfield: str, start: int, page_len: int, filters: dict, as_dict: bool=False)` [W] L368
+- `get_permitted_delivery_note_criterion(delivery_note)` L414
+- `get_batch_no(doctype, txt, searchfield, start, page_len, filters)` [W] L427
+- `get_empty_batches(filters, start, page_len, filtered_batches=None, txt=None)` L465
+- `get_filterd_batches(data)` L484
+- `get_batches_from_stock_ledger_entries(searchfields, txt, filters, start=0, page_len=100)` L501
+- `get_batches_from_serial_and_batch_bundle(searchfields, txt, filters, start=0, page_len=100)` L560
+- `get_account_list(doctype, txt, searchfield, start, page_len, filters)` [W] L626
+- `get_blanket_orders(doctype, txt, searchfield, start, page_len, filters)` [W] L657
+- `get_income_account(doctype, txt, searchfield, start, page_len, filters)` [W] L696
+- `get_filtered_dimensions(doctype, txt, searchfield, start, page_len, filters, reference_doctype=None)` [W] L718
+- `get_expense_account(doctype, txt, searchfield, start, page_len, filters)` [W] L773
+- `get_account_query_filters(txt, filters)` L797
+- `warehouse_query(doctype, txt, searchfield, start, page_len, filters)` [W] L810
+- `get_doctype_wise_filters(filters)` L856
+- `get_batch_numbers(doctype, txt, searchfield, start, page_len, filters)` [W] L866
+- `item_manufacturer_query(doctype, txt, searchfield, start, page_len, filters)` [W] L887
+- `get_purchase_receipts(doctype, txt, searchfield, start, page_len, filters)` [W] L911
+- `get_purchase_invoices(doctype, txt, searchfield, start, page_len, filters)` [W] L945
+- `get_doctypes_for_closing(doctype, txt, searchfield, start, page_len, filters)` [W] L979
+- `get_tax_template(doctype, txt, searchfield, start, page_len, filters)` [W] L988
+- `get_fields(doctype, fields=None)` L1047
+- `get_payment_terms_for_references(doctype, txt, searchfield, start, page_len, filters)` [W] L1061
+- `get_filtered_child_rows(doctype, txt, searchfield, start, page_len, filters)` [W] L1095
+- `check_linked_filter_permissions(doctype: str, filters: dict)` L1141
+- `get_item_uom_query(doctype, txt, searchfield, start, page_len, filters)` [W] L1155
+- `get_warehouse_address(doctype: str, txt: str, searchfield: str, start: int, page_len: int, filters: dict)` [W] L1179
+- `get_party_advance_accounts(doctype: str, txt: str, searchfield: str, start: int, page_len: int, filters: dict)` [W] — Advance accounts a Customer or Supplier default accounts row can be saved with: in the par L1207
+
+### erpnext.controllers.sales_and_purchase_return
+- **class StockOverReturnError**(frappe.ValidationError) L23
+- `validate_return(doc)` L40
+- `validate_return_warehouse_stock(doc)` — Refuse a purchase return from a warehouse the receipt row did not stock L51
+- `get_moved_rows(doc)` — Receipt warehouses of each return row, by idx, that takes FIFO or LIFO stock from another  L89
+- `get_rows_taking_moved_stock(doc, moved_rows)` — Return rows that take stock of a moved row's item and warehouse, moved rows last. L105
+- `get_receipt_warehouses_if_moved(doc, row, receipt_rows)` — Warehouses of the receipt row, if the return row takes FIFO or LIFO stock from another one L113
+- `get_qty_held_at_rate(doc, row, rate)` — Qty in the row's warehouse queue at the given rate, matched as the ledger matches a purcha L145
+- `validate_return_against(doc)` L160
+- `validate_returned_items(doc)` L221
+- `validate_returned_bundle_components(doc, valid_items, already_returned_items)` — Hold the components of returned bundles to what is left of each delivered component. L337
+- `validate_quantity(doc, key, args, ref, valid_items, already_returned_items)` L395
+- `get_return_check_uom_factor(doc, key, row, bills_in_row_uom)` — Factor from stock UOM to the UOM a return row's qty is checked in. L479
+- `round_down(value: float, precision: int)` — Round down to the precision, ignoring float noise so that 9.9999999 stays 10. L493
+- `validate_delivery_note_item_qty(doc, key, row, valid_items, already_returned_items)` — Hold all returns of an item, with or without dn_detail, to its total delivered qty. L499
+- `add_returned_row(doc, key, row, already_returned_items)` — Count a validated row so that the next rows of the same return see it. L507
+- `get_counted_stock_qty(doc, row)` — Stock qty a return row counts at. A Delivery Note row without dn_detail counts at the stoc L523
+- `get_stored_stock_qty(row)` — Stock qty of a sales return row as it stores it, rounded when the row rounds its stock qty L531
+- `get_ref_item_dict(valid_items, ref_item_row)` L539
+- `get_return_reference_field(doctype: str)` — Field through which a return row of the doctype refers to its original row. L580
+- `get_already_returned_items(doc)` L585
+- `get_returned_packed_items(delivery_note: str)` L646
+- `get_returned_qty_map_for_purchase_flow(return_against, supplier, row_name, doctype)` L669
+- `get_returned_qty_map_for_row(return_against, party, row_name, doctype)` L731
+- `get_stock_qty_left_to_return(source_row, returned_qty_in_stock_uom, fieldname='qty')` — Stock qty of the source row left to return; earlier returns may be in another UOM. L779
+- `set_qty_left_to_return(row, stock_qty_left: dict)` — Set the return row's qtys from what is left, in its UOM if that UOM holds it exactly, else L785
+- `fits_in_uom(row, stock_qty)` — Whether the row's UOM holds the stock qty exactly. A Subcontracting Receipt row has no UOM L795
+- `map_in_stock_uom(row)` — Move the return row to its stock UOM, with its per unit prices. L810
+- `make_return_doc(doctype: str, source_name: str, target_doc=None, return_against_rejected_qty=False)` L823
+- `get_rate_for_return(voucher_type, voucher_no, item_code, return_against=None, item_row=None, voucher_detail_no=None, sle=None)` L1182
+- `get_return_against_item_fields(voucher_type)` L1266
+- `get_filters(voucher_type, voucher_no, voucher_detail_no, return_against, item_code, return_against_item_field, item_row, warehouse=None)` L1278
+- `get_subcontracting_return_warehouse(original_row_name, return_row)` — Warehouse of the original entry that a return row's accepted qty goes back at. L1333
+- `is_rejected_subcontracting_return(return_row, original_rejected_warehouse)` — A Subcontracting Receipt return row sends back rejected qty while it is flagged and in the L1344
+- `get_warehouses_for_return(voucher_type, name)` L1353
+- `get_returned_serial_nos(child_doc, parent_doc, serial_no_field=None, ignore_voucher_detail_no=None)` L1370
+- `get_returned_batches(child_doc, parent_doc, batch_no_field=None, ignore_voucher_detail_no=None)` L1420
+- `available_serial_batch_for_return(field, doctype, reference_ids, is_rejected=False)` L1463
+- `get_available_serial_batches(field, doctype, reference_ids, is_rejected=False)` L1471
+- `get_serial_batches_based_on_bundle(doctype, field, _bundle_ids)` L1480
+- `get_serial_and_batch_bundle(field, doctype, reference_ids, is_rejected=False)` L1549
+- `get_filters_for_packed_item(field, reference_ids)` L1616
+- `filter_serial_batches(parent_doc, data, row, warehouse_field=None, qty_field=None)` L1632
+- `remove_picked_serial_batches(data, picked, parent_doc)` — Drop what a return row picked so later rows against the same row do not pick it again. L1704
+- `get_available_batch_qty(parent_doc, batch_no, warehouse)` L1715
+- `make_serial_batch_bundle_for_return(data, child_doc, parent_doc, warehouse_field=None, qty_field=None)` L1725
+- `get_return_bundle_qty(row, qty_field)` — Rejected qty is in the transaction UOM, a bundle in the stock UOM. L1775
+- `get_available_serial_nos(serial_nos, warehouse)` L1785
+- `get_payment_data(invoice)` [W] L1796
+- `is_batch_expired(batch_no, posting_date)` — To check whether the batch is expired or not based on the posting date. L1812
+- `get_change_by_payment_row(invoice)` L1826
+
+### erpnext.controllers.selling_controller
+- **class SellingController**(StockController) L21
+  - `onload(self)` L25
+  - `validate(self)` L49
+  - `before_update_after_submit(self)` L71
+  - `validate_price_list_country(self)` L78
+  - `validate_standalone_serial_nos_customer(self)` L87
+  - `set_missing_values(self, for_validate=False)` L119
+  - `set_missing_lead_customer_details(self, for_validate=False)` L127
+  - `set_price_list_and_item_details(self, for_validate=False)` L181
+  - `set_company_contact_person(self)` — Set the Company's Default Sales Contact as Company Contact Person. L185
+  - `remove_shipping_charge(self)` L192
+  - `set_total_in_words(self)` L208
+  - `calculate_commission(self)` L221
+  - `calculate_contribution(self)` L255
+  - `validate_sales_team(self, sales_team)` L282
+  - `get_inherited_sales_persons(self)` — Return the sales persons already on the documents this one inherits its sales team from. L336
+  - `get_sales_team_sources(self)` — Return the documents whose sales team may be carried over here, grouped by doctype. L351
+  - `validate_max_discount(self)` L371
+  - `set_qty_as_per_stock_uom(self)` L387
+  - `validate_selling_price(self)` L400
+  - `make_packed_item_bundles(self)` — Make the missing bundles of packed rows. Only from submit on, once their qty is final. L468
+  - `get_item_list(self)` L486
+  - `has_product_bundle(self, item_code)` L545
+  - `get_already_delivered_qty(self, current_docname, so, so_detail)` L573
+  - `get_so_qty_and_warehouse(self, so_detail)` L598
+  - `check_sales_order_on_hold_or_close(self, ref_fieldname)` L609
+  - `update_reserved_qty(self)` L616
+  - `set_incoming_rate(self)` L639
+  - `update_stock_ledger(self, allow_negative_stock=False)` L803
+  - `posts_stock_ledger_entry(self, item_code, stock_qty)` — Whether a row posts stock ledger entries: a row of a stock item whose stock qty is not 0. L836
+  - `get_sle_for_source_warehouse(self, item_row)` L840
+  - `get_source_warehouse_ledger_qty(self, item_row)` — Stock qty an item row moves in its warehouse. A return puts back no more than its delivere L873
+  - `get_sle_for_target_warehouse(self, item_row)` L888
+  - `set_po_nos(self, for_validate=False)` L914
+  - `set_pos_for_sales_invoice(self)` L924
+  - `set_pos_for_delivery_note(self)` L932
+  - `get_po_nos(self, ref_doctype, ref_fieldname, po_nos)` L940
+  - `set_gross_profit(self)` L949
+  - `set_item_gross_profit(self, item)` L953
+  - `set_customer_address(self)` L963
+  - `validate_for_duplicate_items(self)` L977
+  - `validate_target_warehouse(self)` L1040
+  - `validate_items(self)` L1057
+  - `validate_sample_retention_warehouse(self)` L1063
+  - `validate_produced_serial_nos_against_reservation(self)` — Restrict delivery to the serial nos reserved for a Sales Order Item with ensure delivery b L1083
+  - `update_stock_reservation_entries(self)` — Updates Delivered Qty in Stock Reservation Entries. L1154
+  - `get_other_deliveries_of_order_rows(self, items)` — Stock qty, serial nos and batch qty of the other submitted deliveries of the order rows, b L1254
+- `give_back_stock_reservations(sales_order, so_detail, warehouse, rows, other_deliveries)` — Give the cancelled rows' qty back to the reservations of their order row in a warehouse. L1299
+- `give_back_row_qty(row, sre_docs, qty_docs, other_deliveries)` — Give back a cancelled row's qty: first the serial / batch qty that the order row's other L1339
+- `give_back_serial_batch(sre_doc, serial_nos, batch_qty, qty, held_serial_nos=None, held_batch_qty=None)` — Give back up to `qty` of the serial / batch qty a cancelled row delivered on `sre_doc`. L1358
+- `give_back_qty(sre_docs, qty: float)` — Give back up to `qty` from these Qty reservations, oldest first, and return the qty left. L1392
+- `get_held_qty(entry, held_serial_nos: list, held_batch_qty: dict)` — Part of a reservation entry's delivered qty that other deliveries hold, taken from the hel L1401
+- `get_bundle_serial_batch_qty(item)` — Serial nos and per-batch qty in a stock row's Serial and Batch Bundle. L1415
+- `set_default_income_account_for_item(obj)` — Set income account as default for items in the transaction. L1424
+- `get_serial_and_batch_bundle(child, parent, delivery_note_child=None, picked_serial_nos=None, picked_batches=None)` — picked_serial_nos / picked_batches: what earlier rows took; extended with what is picked h L1440
+- `get_ledger_qty(qty)` — Stock qty as the stock ledger keeps balances, rounded to its precision. L1491
+
+### erpnext.controllers.status_updater
+- **class OverAllowanceError**(frappe.ValidationError) L14
+- `validate_status(status, options)` L18
+- **class StatusUpdater**(Document) L178
+  - `update_prevdoc_status(self)` L186
+  - `set_status(self, update=False, status=None, update_modified=True)` L190
+  - `validate_qty(self)` — Validates qty at row level L236
+  - `check_overflow_with_allowance(self, item, args)` — Checks if there is overflow condering a relaxation allowance L336
+  - `limits_crossed_error(self, args, item, qty_or_amount)` — Raise exception for limits crossed L376
+  - `warn_about_overflow(self)` — Warn about rows over the target qty where going over is allowed. L419
+  - `warn_about_rows_over_target_qty(self, args)` L425
+  - `warn_about_bypassing_with_role(self, item, qty_or_amount, role)` L469
+  - `update_qty(self, update_modified=True)` — Updates qty or amount at row level L486
+  - `snap_full_percentage(percentage)` L575
+  - `update_billing_status_for_zero_amount_refdoc(self, ref_dt)` L647
+  - `update_billing_status(self, zero_amount_refdoc, ref_dt, ref_fieldname)` L671
+- `get_allowance_for(item_code, item_allowance=None, global_qty_allowance=None, global_amount_allowance=None, qty_or_amount='qty')` — Returns the allowance for the item, if not set, returns global allowance L708
+
+### erpnext.controllers.stock_controller
+- **class QualityInspectionRequiredError**(frappe.ValidationError) L51
+- **class QualityInspectionRejectedError**(frappe.ValidationError) L55
+- **class QualityInspectionNotSubmittedError**(frappe.ValidationError) L59
+- **class BatchExpiredError**(frappe.ValidationError) L63
+- **class StockController**(AccountsController) L87
+  - `validate(self)` L88
+  - `validate_warehouse_of_sabb(self)` L108
+  - `reset_conversion_factor(self)` L159
+  - `validate_items_exist(self)` L173
+  - `validate_duplicate_serial_and_batch_bundle(self, table_name)` L185
+  - `first_sle_creation(self)` — Creation of this entry's earliest ledger entry, if it has posted any yet. L219
+  - `make_gl_entries(self, gl_entries=None, from_repost=False, via_landed_cost_voucher=False)` L228
+  - `validate_serialized_batch(self)` L261
+  - `is_batch_check_needed(self)` L303
+  - `validate_batch_is_usable(self, idx, batch_no, expiry_date, disabled)` L309
+  - `validate_outward_bundle_batches(self, check_expiry=True, rows=None, qty_field='qty')` L323
+  - `clean_serial_nos(self)` L347
+  - `make_bundle_using_old_serial_batch_fields(self, table_name=None, via_landed_cost_voucher=False)` L360
+  - `get_serial_nos_used_in_rows(self)` L437
+  - `get_batches_used_in_rows(self)` — Batch qty the rows already take, by (batch_no, warehouse). L459
+  - `get_current_packed_rows(self)` — Packed rows of the current item rows; rows of removed items stay until the packing list is L480
+  - `create_auto_picked_bundle(self, bundle_details, row, picked_serial_nos, picked_batches)` L489
+  - `auto_picks_outward_serial_batch(self)` L508
+  - `get_parent_details_for_packed_items(self)` L516
+  - `make_bundle_for_sales_purchase_return(self, table_name=None)` L523
+  - `make_bundle_for_rejected_qty(self, table_name=None)` L535
+  - `make_bundle_for_non_rejected_qty(self, table_name)` L588
+  - `needs_rejected_bundle(self, row)` — Return row takes rejected qty and has no bundle for it yet. L628
+  - `get_value_for_packed_item(self, row, reference_field)` L639
+  - `get_reference_ids(self, table_name, qty_field=None, bundle_field=None)` L646
+  - `is_legacy_packed_item(self, row, source_parent_detail_docname)` — Packed items delivered before v15 have serial / batch fields, but no bundle to return L690
+  - `is_serial_batch_item(self, item_code)` L706
+  - `update_bundle_details(self, bundle_details, table_name, row, is_rejected=False, parent_details=None)` L717
+  - `create_serial_batch_bundle(self, bundle_details, row)` L779
+  - `validate_serial_nos_and_batches_with_bundle(self, row)` L793
+  - `set_use_serial_batch_fields(self)` L830
+  - `get_gl_entries(self, warehouse_account=None, default_expense_account=None, default_cost_center=None)` L835
+  - `get_debit_field_precision(self)` L962
+  - `get_voucher_details(self, default_expense_account, default_cost_center, sle_map)` L968
+  - `get_items_and_warehouses(self)` — Get list of items and warehouses affected by a transaction L997
+  - `get_stock_ledger_details(self)` L1020
+  - `check_expense_account(self, item)` L1052
+  - `delete_auto_created_batches(self)` L1090
+  - `set_serial_and_batch_bundle(self, table_name=None, ignore_validate=False)` L1115
+  - `make_package_for_transfer(self, serial_and_batch_bundle, warehouse, type_of_transaction=None, do_not_submit=None, qty=0, include_bundle=None, exclude_serial_nos=None, exclude_batch_qty=None, from_last_entry=False)` L1132
+  - `get_return_stock_qty(self, row, qty, warehouse)` — Stock qty a return row moves, signed as its qty: no more than its original row moved in th L1161
+  - `take_from_row_left_to_return(self, left, row, qty)` — Stock qty a return row takes from what is left of its original row, signed as its qty, tak L1176
+  - `get_row_left_to_return(self, row, warehouse)` — Unrounded and posted stock qty the returned original row moved in the warehouse that its o L1191
+  - `get_posted_return_qty(self, row, warehouse)` — Qty the return row's entry moved in the warehouse, signed as its qty. L1256
+  - `posts_stock_ledger_entry(self, item_code, stock_qty)` — Whether a row of a stock item posts its stock ledger entries. L1271
+  - `get_stock_qty_sign(self)` — 1 where a row's stock qty goes into the warehouse, as on a receipt, -1 where it goes out. L1275
+  - `get_sl_entries(self, d, args)` L1279
+  - `update_inventory_dimensions(self, row, sl_dict)` L1313
+  - `make_sl_entries(self, sl_entries, allow_negative_stock=False, via_landed_cost_voucher=False)` L1400
+  - `validate_reserved_batches(self)` L1411
+  - `get_own_vouchers(self, outward_rows)` — Per (batch, warehouse) pair, the orders every row taking it belongs to: their reservations L1476
+  - `get_outward_batch_rows(self)` — Rows taking each (batch, warehouse) pair the voucher reduces, net of its inward entries. L1495
+  - `get_reserved_batches(self, batches)` L1526
+  - `make_gl_entries_on_cancel(self, from_repost=False)` L1545
+  - `get_serialized_items(self)` L1555
+  - `validate_warehouse(self)` L1567
+  - `update_billing_percentage(self, update_modified=True)` L1587
+  - `validate_inspection(self)` — Checks if quality inspection is set/ is valid for Items that require inspection. L1614
+  - `validate_qi_presence(self, row)` — Check if QI is present on row level. Warn on save and stop on submit if missing. L1665
+  - `validate_qi_submission(self, row)` — Check if QI is submitted on row level, during submission L1676
+  - `validate_qi_rejection(self, row)` — Check if QI is rejected on row level, during submission L1691
+  - `update_blanket_order(self, extra_blanket_orders=())` — Refresh ordered qty of the blanket orders on the items and of `extra_blanket_orders`. L1706
+  - `validate_customer_provided_item(self)` L1712
+  - `set_rate_of_stock_uom(self)` L1718
+  - `validate_internal_transfer(self)` L1731
+  - `validate_internal_transfer_warehouse(self)` L1744
+  - `validate_in_transit_warehouses(self)` L1752
+  - `validate_multi_currency(self)` L1773
+  - `validate_packed_items(self)` L1777
+  - `validate_internal_transfer_posting_datetime(self)` — The receipt takes the cost of the delivery, so it cannot be posted before the delivery. L1781
+  - `validate_internal_transfer_qty(self)` L1815
+  - `get_inter_company_reference(self)` L1857
+  - `get_item_wise_inter_transfer_qty(self)` L1868
+  - `add_component_transfer_qty(self, item_wise_transfer_qty, delivery_note, bundle_rows)` L1904
+  - `get_item_wise_inter_received_qty(self)` L1919
+  - `validate_putaway_capacity(self)` L1945
+  - `prepare_over_receipt_message(self, rule, values)` L1997
+  - `run_before_save_methods(self)` L2009
+  - `has_stock_update(self)` L2018
+  - `get_item_warehouses(self)` L2024
+  - `repost_future_sle_and_gle(self, force=False, via_landed_cost_voucher=False)` L2037
+  - `update_project_consumed_material_cost(self)` L2072
+  - `add_gl_entry(self, gl_entries, account, cost_center, debit, credit, remarks, against_account, debit_in_account_currency=None, credit_in_account_currency=None, account_currency=None, project=None, voucher_detail_no=None, item=None, posting_date=None)` L2076
+  - `get_on_hold_or_closed_reference(self, ref_doctype, ref_fieldname)` L2119
+- `show_accounting_ledger_preview(company: str, doctype: str, docname: str)` [W] L2136
+- `show_stock_ledger_preview(company: str, doctype: str, docname: str)` [W] L2151
+- `get_accounting_ledger_preview(doc, filters)` L2168
+- `get_stock_ledger_preview(doc, filters)` L2201
+- `make_serial_and_batch_bundles_for_preview(doc)` L2243
+- `get_sl_entries_for_preview(doctype, docname, fields)` L2251
+- `get_gl_entries_for_preview(doctype, docname, fields)` L2270
+- `get_columns(raw_columns, fields, currency)` L2274
+- `get_data(raw_columns, raw_data)` L2293
+- `repost_required_for_queue(doc: StockController)` — check if stock document contains repeated item-warehouse with queue based valuation. L2305
+- `check_item_quality_inspection(doctype: str, docstatus: str | int, items: str | list[dict])` [W] L2335
+- `make_quality_inspections(company: str, doctype: str, docname: str, items: str | list)` [W] L2374
+- `is_reposting_pending()` L2413
+- `invalidate_future_sle_cache(voucher_type, voucher_no)` L2419
+- `future_sle_exists(args, sl_entries=None, for_update=False)` L2424
+- `validate_future_sle_not_exists(args, key, sl_entries=None)` L2484
+- `get_cached_data(args, key)` L2499
+- `get_voucher_sle_creation(args)` — Creation of the voucher's first SLE, cancelled ones included. L2512
+- `get_sle_entries_against_voucher(args)` L2522
+- `get_conditions_to_validate_future_sle(sl_entries)` L2531
+- `create_repost_item_valuation_entry(args)` L2547
+- `create_item_wise_repost_entries(voucher_type, voucher_no, allow_zero_rate=False, via_landed_cost_voucher=False, skip_unchanged_entries=False)` — Using a voucher create repost item valuation records for all item-warehouse pairs. L2569
+- `make_bundle_for_material_transfer(**kwargs)` L2607
+- `remove_batch_qty(bundle_doc, batch_qty)` — Take the given qty of each batch off the bundle entries, dropping the entries used up. L2668
+- `keep_entries_up_to_qty(bundle_doc, qty, from_last_entry=False)` — Keep the first, or last, entries that add up to the qty, so the package moves only that pa L2685
+- `get_lowest_batch_qty_after(batch_no, warehouse, from_datetime)` — Lowest qty of the batch at `from_datetime` and after each later voucher. L2703
+- `get_unusable_outward_bundle_batches(bundles, posting_date)` L2738
+- `unusable_batch_condition(batch, posting_date)` L2759
+- `add_picked_batches(picked_batches, entries)` L2766
+
+### erpnext.controllers.subcontracting_controller
+- **class SubcontractingController**(StockController) L33
+  - `before_validate(self)` L57
+  - `validate(self)` L62
+  - `validate_additional_cost_accounts(self)` — Additional costs are valued and posted in the company currency only. L71
+  - `validate_company_of_warehouses(self)` L83
+  - `set_valuation_rate_for_rm(self)` L97
+  - `get_supplied_item_rates(self, rows)` — Rate of each supplied item row, in order; a return takes back the rate the returned receip L111
+  - `get_serial_batch_return_rate(self, row, identities, bundle_entries)` — Qty-weighted rate the returned receipt consumed the row's serial nos or batches at. L138
+  - `get_supplied_item_rate_args(self, row)` L165
+  - `get_consumed_rates_for_return(self)` — Rate each raw material was consumed at in the returned receipt, keyed by (receipt item row L184
+  - `is_subcontracting_receipt_return(self)` L205
+  - `get_returnable_raw_materials(self)` — Raw materials the returned receipt consumed, by receipt item row and raw material, with th L208
+  - `get_qty_taken_back_by_earlier_returns(self)` — Finished good qty by receipt item row, and raw material qty by (receipt item row, raw L254
+  - `add_returned_raw_materials(self, row)` — Take back the receipt's raw materials in proportion to the finished goods this return send L289
+  - `count_kept_return_rows(self, rows)` — Count the rows a return keeps from its last save, so that the rows it rebuilds take back o L299
+  - `validate_returned_raw_materials(self)` — Returns together take back no more of a raw material than the returned receipt consumed. L312
+  - `get_return_consumed_qty(self, material)` — Rounded on the running finished good total, so that all returns add up to what the receipt L332
+  - `get_returnable_serial_batches(self)` — Serial nos and batches the returned receipt consumed that no return has brought back yet, L346
+  - `get_consumed_serial_batches(self)` — Serial nos and batches the returned receipt consumed, with their rate and the qty no other L355
+  - `set_serial_batch_for_return(self, rm_obj, identities)` — Send back the serial nos and batches the returned receipt consumed, one row per batch and  L417
+  - `validate_returned_serial_batches(self)` — Serial nos and batches a return sends back must be ones the receipt consumed and no return L449
+  - `get_rejected_return_rows(self)` — Return rows that send back rejected qty; their raw material cost is already in the accepte L493
+  - `validate_rejected_warehouse(self)` L514
+  - `remove_empty_rows(self)` L531
+  - `set_items_conversion_factor(self)` L542
+  - `validate_items(self)` L547
+  - `initialized_fields(self)` L651
+  - `move_consumed_serial_nos(self, key, consumed_qty, entries)` — Move the consumed and returned serial nos between transfers; return the rest of the qty by L809
+  - `move_serial_no(self, key, entry)` — Take a consumed serial no from the transfer holding it, or put a returned one back on the  L822
+  - `deduct_consumed_qty(self, consumed_qty)` — Take each finished good's consumption from its own transfer first, then from the order's o L842
+  - `deduct_from_transfer(self, key, batch_no, qty)` — Take the qty, and the batch's if given, from the transfer. L867
+  - `get_transfer_keys(self, key)` — Transfers of the raw material for the order, the finished good's own first. L874
+  - `set_qty_left_on_order_rows(self)` — Round what each transfer has left, and spread its consumption over the order rows it was s L880
+  - `get_available_materials(self)` — Get the available raw materials which has been transferred to the supplier. L896
+  - `set_batch_for_supplied_items(self)` L1159
+  - `batch_has_not_available(self, batch_no, qty_required)` L1223
+  - `update_rate_for_supplied_items(self)` L1228
+  - `get_item_row(self, reference_name)` L1242
+  - `set_rate_for_supplied_items(self, rm_obj, item_row)` L1247
+  - `get_bundle_entries(self, rows)` L1534
+  - `set_materials_for_subcontracted_items(self, raw_material_table)` L1549
+  - `create_raw_materials_supplied(self, raw_material_table='supplied_items')` L1558
+  - `set_consumed_qty_in_subcontract_order(self)` L1588
+  - `update_ordered_and_reserved_qty(self)` L1601
+  - `make_sl_entries_for_supplier_warehouse(self, sl_entries)` L1620
+  - `update_stock_ledger(self, allow_negative_stock=False, via_landed_cost_voucher=False)` L1641
+  - `get_supplied_items_cost(self, item_row_id, reset_outgoing_rate=True)` L1684
+  - `set_subcontracting_order_status(self, update_bin=True)` L1715
+  - `calculate_additional_costs(self)` L1726
+  - `get_current_stock(self)` [W] L1759
+  - `sub_contracted_items(self)` L1774
+  - `update_requested_qty(self)` L1786
+- `update_serial_nos_at_supplier(details, serial_nos, is_return)` — Add the serial nos a transfer sent to the supplier, or take out those returned or consumed L1805
+- `get_stored_serial_nos(rows)` — Stored name of each serial no in the rows' Serial No fields; the database decides which sp L1816
+- `get_entries_from_fields(row, stored_serial_nos)` — Serial and batch entries of a row's serial no and batch fields, signed as in a bundle. L1831
+- `get_item_details(items)` L1846
+- `get_pending_subcontracted_quantity(po_name)` L1862
+- `make_rm_stock_entry(subcontract_order, rm_items=None, order_doctype='Subcontracting Order', target_doc=None)` [W] L1873
+- `get_pending_qty_by_material(supplied_items, per_finished_good)` — Qty of each raw material still to be sent, pooled the way the receipt consumes it. L1998
+- `add_items_in_ste(ste_doc, row, qty, rm_details, rm_detail_field='sco_rm_detail', batch_no=None)` L2008
+- `add_return_items(ste_doc, row, qty, rm_details, rm_detail_field, batch_no=None)` — Split a return over the order rows it is made for, each up to what the row has left; the l L2030
+- `make_return_stock_entry_for_subcontract(available_materials, order_doc, rm_details, order_doctype='Subcontracting Order')` L2058
+- `get_materials_from_supplier(subcontract_order, rm_details, order_doctype='Subcontracting Order')` [W] L2106
+
+### erpnext.controllers.taxes_and_totals
+- **class calculate_taxes_and_totals**() L35
+  - `filter_rows(self)` — Exclude rows, that do not fulfill the filter criteria, from totals computation. L55
+  - `calculate(self, ignore_tax_template_validation=False)` L60
+  - `calculate_discounted_totals(self)` L80
+  - `calculate_tax_withholding_net_total(self)` L111
+  - `validate_item_tax_template(self)` L123
+  - `validate_item_tax_templates_are_usable(self)` L174
+  - `get_changed_item_tax_templates(self)` L196
+  - `update_item_tax_map(self)` L207
+  - `validate_conversion_rate(self)` L215
+  - `calculate_item_values(self)` L231
+  - `get_billed_qty(self, item)` L315
+  - `has_mapped_discount(self)` L322
+  - `apply_mapped_additional_discount(self)` L327
+  - `apply_mapped_discount_to_item(self, item)` L350
+  - `initialize_taxes(self)` L373
+  - `determine_exclusive_rate(self)` L401
+  - `get_current_tax_fraction(self, tax, item_tax_map, item)` — tax = slope * net + intercept. L467
+  - `calculate_net_total(self)` L519
+  - `calculate_shipping_charges(self)` L533
+  - `calculate_taxes(self)` L544
+  - `set_actual_tax_distribution(self)` L642
+  - `get_tax_amount_if_for_valuation_or_deduction(self, tax_amount, tax)` L667
+  - `set_cumulative_total(self, row_idx, tax)` L681
+  - `get_current_tax_amount(self, item, tax, item_tax_map)` L690
+  - `get_current_tax_and_net_amount(self, item, tax, item_tax_map)` L695
+  - `get_item_taxable_base(self, item, tax)` — Per-item base a custom charge_type's rate is applied to. L744
+  - `set_item_wise_tax(self, item, tax, tax_rate, current_tax_amount)` L773
+  - `round_off_totals(self, tax)` L791
+  - `round_off_base_values(self, tax)` L801
+  - `manipulate_grand_total_for_inclusive_tax(self)` L808
+  - `adjust_grand_total_for_inclusive_tax(self)` L812
+  - `calculate_totals(self)` L844
+  - `calculate_total_net_weight(self)` L897
+  - `set_rounded_total(self)` L904
+  - `set_discount_amount(self)` L945
+  - `apply_discount_amount(self)` L990
+  - `clear_distributed_discount(self)` L1067
+  - `get_total_for_discount_amount(self)` L1071
+  - `calculate_total_advance(self)` L1114
+  - `is_internal_invoice(self)` — Checks if its an internal transfer invoice L1152
+  - `calculate_outstanding_amount(self)` L1163
+  - `calculate_paid_amount(self)` L1244
+  - `calculate_change_amount(self)` L1263
+  - `calculate_write_off_amount(self)` L1286
+  - `get_item_base_rate(self, item)` L1298
+  - `calculate_margin(self, item, base_rate=None, applied_rules=None, has_pricing_rules=None)` L1308
+  - `set_item_wise_tax_breakup(self)` L1350
+  - `set_total_amount_to_default_mop(self, total_amount_to_pay)` L1353
+- `get_itemised_tax_breakup_html(doc)` L1384
+- `get_round_off_applicable_accounts(company, account_list, doc=None)` [W] L1414
+- `get_regional_round_off_accounts(company, account_list, doc=None)` L1421
+- `update_itemised_tax_data(doc)` L1426
+- `get_itemised_tax_breakup_header(item_doctype, tax_accounts)` L1432
+- `get_itemised_tax_breakup_data(doc)` L1437
+- `get_itemised_tax(taxes, with_tax_account=False)` L1453
+- `get_itemised_taxable_amount(items)` L1483
+- `get_rounded_tax_amount(itemised_tax, precision)` L1493
+- `get_rounding_tax_settings()` [W] L1502
+- **class init_landed_taxes_and_totals**() L1506
+  - `set_account_currency(self)` L1514
+  - `set_exchange_rate(self)` L1521
+  - `set_amounts_in_company_currency(self)` L1537
+
+### erpnext.controllers.trends
+- `get_tables(trans)` L18
+- `get_columns(filters, trans)` L23
+- `validate_filters(filters)` L62
+- `get_item_codes(filters)` L86
+- `get_trans_date(filters, trans, t1)` — The date column each transaction type buckets its periods on; Billing Date falls back to t L94
+- `get_conditions(filters, conditions, t1, t2)` — Criteria shared by every query the report issues, beyond company and period. L105
+- `get_base_query(filters, conditions, t1, t2, year_start_date, year_end_date)` — Joins, company and period: the skeleton every trend query is built on. L129
+- `get_data(filters, conditions)` L144
+- `get_permission_condition(doctype)` L231
+- `calculate_total_row(data, columns, company_currency=None)` L238
+- `get_mon(dt)` L266
+- `period_wise_columns_query(filters, trans)` L270
+- `get_period_wise_columns(bet_dates, period, pwc)` L294
+- `get_period_wise_terms(bet_dates, trans_date, t2)` L312
+- `get_period_date_ranges(period, fiscal_year=None, year_start_date=None)` [W] L323
+- `get_period_month_ranges(period, fiscal_year)` L346
+- `quotation_party_name_expr(t1)` — Resolve a Quotation's party label from its dynamic link, mirroring set_customer_name(). L361
+- `quotation_territory_expr(t1)` — Territory from the party master. CRM Deal has none here: it ships with the CRM app. L392
+- `based_wise_columns_query(based_on, trans)` L415
+- `group_wise_column(group_by, trans=None)` L640
+
+### erpnext.controllers.website_list_for_contact
+- `get_list_context(context=None)` L35
+- `get_webform_list_context(module)` L52
+- `get_webform_transaction_list(doctype, txt=None, filters=None, limit_start=0, limit_page_length=20, order_by='modified')` — Get List of transactions for custom doctypes L58
+- `get_transaction_list(doctype, txt=None, filters=None, limit_start=0, limit_page_length=20, order_by='creation desc', custom=False)` L87
+- `get_list_for_transactions(doctype, txt, filters, limit_start, limit_page_length=20, ignore_permissions=False, fields=None, order_by=None)` — Get List of transactions like Invoices, Orders L148
+- `rfq_transaction_list(parties_doctype, doctype, parties, limit_start, limit_page_length)` L201
+- `post_process(doctype, data)` L216
+- `get_portal_row(doc, extra_fields=())` — Return a copy of `doc` with only the values the portal row shows. L249
+- `get_web_form_list_fields(doctype)` L262
+- `get_customers_suppliers(doctype, user)` L286
+- `get_parents_for_user(parenttype: str, user: str | None=None)` L308
+- `has_website_permission(doc, ptype, user, verbose=False)` L319
+- `get_customer_filter(doc, customers)` L337
+- `get_customer_field_name(doctype)` L347
+- `add_role_for_portal_user(portal_user, role)` — When a new portal user is added, give appropriate roles to user if L354
+- `link_portal_users_to_contacts(doc)` — When portal users are added to Supplier/Customer, link them to the Contact profile. L377

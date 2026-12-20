@@ -1,0 +1,55 @@
+# API: auth
+
+### frappe.auth
+- **class HTTPRequest**() L37
+  - `domain(self)` L58
+  - `set_request_ip(self)` L66
+  - `set_cookies(self)` L84
+  - `set_session(self)` L87
+  - `validate_csrf_token(self)` L90
+  - `set_lang(self)` L108
+- **class LoginManager**() L112
+  - `login(self)` L137
+  - `post_login(self, session_end: str | None=None, audit_user: str | None=None)` L159
+  - `get_user_info(self)` L168
+  - `setup_boot_cache(self)` L178
+  - `set_user_info(self, resume=False)` L183
+  - `clear_preferred_language(self)` L216
+  - `make_session(self, resume: bool=False, session_end: str | None=None, audit_user: str | None=None)` L219
+  - `clear_active_sessions(self)` — Clear other sessions of the current user if `deny_multiple_sessions` is not set L239
+  - `authenticate(self, user: str | None=None, pwd: str | None=None)` L252
+  - `force_user_to_reset_password(self)` L287
+  - `check_password(self, user, pwd)` — check password L308
+  - `fail(self, message, user=None)` L316
+  - `run_trigger(self, event='on_login')` L324
+  - `validate_hour(self)` — check if user is logging in during restricted hours L328
+  - `login_as_guest(self)` — login as guest L346
+  - `login_as(self, user: str, session_end: str | None=None, audit_user: str | None=None)` L350
+  - `impersonate(self, user)` L354
+  - `logout(self, arg='', user=None)` L361
+  - `clear_cookies(self)` L374
+- **class CookieManager**() L378
+  - `init_cookies(self)` L383
+  - `set_cookie(self, key, value, expires=None, secure=False, httponly=False, samesite='Lax', max_age=None)` L390
+  - `delete_cookie(self, to_delete)` L412
+  - `flush_cookies(self, response: Response)` L418
+- `get_logged_user()` [W] L437
+- `clear_cookies()` L441
+- `validate_ip_address(user)` — Method to check if the user has IP restrictions enabled, and if so is the IP address they  L447
+- `get_login_attempt_tracker(key: str, raise_locked_exception: bool=True)` — Get login attempt tracker instance. L499
+- **class LoginAttemptTracker**() L525
+  - `login_failed_count(self)` L552
+  - `login_failed_count(self, count)` L556
+  - `login_failed_count(self)` L560
+  - `login_failed_time(self)` — First failed login attempt time within lock interval. L564
+  - `login_failed_time(self, timestamp)` L572
+  - `login_failed_time(self)` L576
+  - `add_failure_attempt(self)` — Log user failure attempts into the system. L579
+  - `add_success_attempt(self)` — Reset login failures. L599
+  - `is_user_allowed(self)` — Is user allowed to login L604
+- `validate_auth()` — Authenticate and sets user for the request. L622
+- `validate_oauth(authorization_header)` — Authenticate request using OAuth and set session user L648
+- `validate_auth_via_api_keys(authorization_header)` — Authenticate request using API keys and set session user L688
+- `validate_api_key_secret(api_key, api_secret, frappe_authorization_source=None)` — frappe_authorization_source to provide api key and secret for a doctype apart from User L714
+- `reject_api_key_auth(reason: str, user: str | None=None)` — Log a failed login and reject the request. L743
+- `validate_auth_via_hooks()` L760

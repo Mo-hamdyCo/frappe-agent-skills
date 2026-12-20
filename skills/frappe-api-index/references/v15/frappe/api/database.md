@@ -1,0 +1,350 @@
+# API: database
+
+### frappe.database
+- `setup_database(force, verbose=None, mariadb_user_host_login_scope=None)` L11
+- `bootstrap_database(verbose=None, source_sql=None)` L24
+- `drop_user_and_database(db_name, root_login=None, root_password=None)` L37
+- `get_db(host=None, user=None, password=None, port=None, cur_db_name=None, socket=None)` L50
+- `get_duckdb(read_only=True, filename=None)` L67
+- `delete_duckdb_file(filename=None)` L83
+- `get_command(host=None, port=None, user=None, password=None, db_name=None, extra=None, dump=False, socket=None)` L96
+
+### frappe.database.database
+- **class Database**() L55
+  - `setup_type_map(self)` L108
+  - `connect(self)` — Connects to a database as set in `site_config.json`. L111
+  - `set_execution_timeout(self, seconds: float)` — Set session speicifc timeout on exeuction of statements. L122
+  - `get_execution_timeout(self)` — Return the session timeout on execution of statements, in seconds. L127
+  - `execution_timeout(self, seconds: float)` — Apply an execution timeout inside the block, then restore the previous one. L132
+  - `use(self, db_name)` — `USE` db_name. L141
+  - `get_connection(self)` — Returns a Database connection object that conforms with https://peps.python.org/pep-0249/# L146
+  - `get_database_size(self)` L150
+  - `sql(self, query: Query, values: QueryValues=EmptyQueryValues, *, as_dict=0, as_list=0, debug=0, ignore_ddl=0, auto_commit=0, update=None, explain=False, run=True, pluck=False, as_iterator=False)` — Execute a SQL query and fetch all rows. L162
+  - `log_query(self, query: str, values: QueryValues=None, debug: bool=False, explain: bool=False)` L372
+  - `mogrify(self, query: Query, values: QueryValues)` — build the query string with values L382
+  - `lazy_mogrify(self, query: Query, values: QueryValues)` — Wrap the object with str to generate mogrified query. L398
+  - `explain_query(self, query, values=None)` — Print `EXPLAIN` in error log. L402
+  - `sql_list(self, query, values=(), debug=False, **kwargs)` — Return data as list of single elements (first column). L413
+  - `sql_ddl(self, query, debug=False)` — Commit and execute a query. DDL (Data Definition Language) queries that alter schema L423
+  - `check_transaction_status(self, query)` — Raises exception if more than 200,000 `INSERT`, `UPDATE` queries are L429
+  - `check_implicit_commit(self, query)` L451
+  - `fetch_as_dict(self, result)` — Internal. Convert results to dict. L459
+  - `clear_db_table_cache(query)` L467
+  - `get_description(self)` — Returns result metadata. L471
+  - `convert_to_lists(res)` — Convert tuple output to lists (internal). L476
+  - `get(self, doctype, filters=None, as_dict=True, cache=False)` — Returns `get_value` with fieldname='*' L480
+  - `get_value(self, doctype, filters=None, fieldname='name', ignore=None, as_dict=False, debug=False, order_by=DefaultOrderBy, cache=False, for_update=False, *, run=True, pluck=False, distinct=False, skip_locked=False, wait=True)` — Returns a document property or list of properties. L484
+  - `get_values(self, doctype, filters=None, fieldname='name', ignore=None, as_dict=False, debug=False, order_by=DefaultOrderBy, update=None, cache=False, for_update=False, *, run=True, pluck=False, distinct=False, limit=None, skip_locked=False, wait=True)` — Returns multiple document properties. L563
+  - `get_values_from_single(self, fields, filters, doctype, as_dict=False, debug=False, update=None, *, run=True, pluck=False, distinct=False)` — Get values from `tabSingles` (Single DocTypes) (internal). L680
+  - `get_singles_dict(self, doctype, debug=False, *, for_update=False, cast=False)` — Get Single DocType as dict. L736
+  - `get_all(*args, **kwargs)` L776
+  - `get_list(*args, **kwargs)` L780
+  - `set_single_value(self, doctype: str, fieldname: str | dict, value: str | int | None=None, *, modified=None, modified_by=None, update_modified=True, debug=False)` — Set field value of Single DocType. L797
+  - `get_single_value(self, doctype, fieldname, cache=True)` — Get property of Single DocType. Cache locally by default L835
+  - `get_singles_value(self, *args, **kwargs)` — Alias for get_single_value L875
+  - `set_value(self, dt, dn, field, val=None, modified=None, modified_by=None, update_modified=True, debug=False)` — Set a single value in the database, do not call the ORM triggers L946
+  - `bulk_update(self, doctype: str, doc_updates: dict, *, chunk_size: int=100, modified: str | None=None, modified_by: str | None=None, update_modified: bool=True, debug: bool=False)` — :param doctype: DocType to update L1015
+  - `set_global(self, key, val, user='__global')` — Save a global key value. Global values will be automatically set if they match fieldname. L1148
+  - `get_global(self, key, user='__global')` — Returns a global key value. L1152
+  - `get_default(self, key, parent='__default')` — Returns default value as a list if multiple or single L1156
+  - `set_default(key, val, parent='__default', parenttype=None)` — Sets a global / user default value. L1162
+  - `add_default(key, val, parent='__default', parenttype=None)` — Append a default value for a key, there can be multiple default values for a particular ke L1167
+  - `get_defaults(key=None, parent='__default')` — Get all defaults L1172
+  - `begin(self, *, read_only=False)` L1183
+  - `commit(self)` — Commit current transaction. Calls SQL `COMMIT`. L1188
+  - `rollback(self, *, save_point=None)` — `ROLLBACK` current transaction. Optionally rollback to a known save_point. L1201
+  - `savepoint(self, save_point)` — Savepoints work as a nested transaction. L1218
+  - `release_savepoint(self, save_point)` L1228
+  - `field_exists(self, dt, fn)` — Return true of field exists. L1231
+  - `table_exists(self, doctype, cached=True)` — Returns True if table for given doctype exists. L1235
+  - `has_table(self, doctype)` L1239
+  - `get_tables(self, cached=True)` L1242
+  - `a_row_exists(self, doctype)` — Returns True if atleast one row exists. L1245
+  - `exists(self, dt, dn=None, cache=False)` — Return the document name of a matching document, or None. L1249
+  - `count(self, dt, filters=None, debug=False, cache=False, distinct: bool=True)` — Returns `COUNT(*)` for given DocType and filters. L1284
+  - `estimate_count(self, doctype: str)` — Get estimated count of total rows in a table. L1301
+  - `format_date(date)` L1306
+  - `format_datetime(datetime)` L1310
+  - `get_creation_count(self, doctype, minutes)` — Get count of records created in the last x minutes L1316
+  - `get_db_table_columns(self, table)` — Returns list of column names from given table. L1331
+  - `get_table_columns(self, doctype)` — Returns list of column names from given doctype. L1355
+  - `has_column(self, doctype, column)` — Returns True if column exists in database. L1362
+  - `has_index(self, table_name, index_name)` L1366
+  - `add_index(self, doctype, fields, index_name=None)` L1369
+  - `add_unique(self, doctype, fields, constraint_name=None)` L1372
+  - `get_index_name(fields)` L1376
+  - `get_system_setting(self, key)` L1381
+  - `close(self)` — Close database connection. L1384
+  - `escape(s, percent=True)` — Excape quotes and percent in given string. L1392
+  - `is_column_missing(e)` L1399
+  - `get_descendants(self, doctype, name)` — Return descendants of the group node in tree L1402
+  - `is_missing_table_or_column(self, e)` L1412
+  - `multisql(self, sql_dict, values=(), **kwargs)` L1415
+  - `delete(self, doctype: str, filters: dict | list | None=None, debug=False, **kwargs)` — Delete rows from a table in site which match the passed filters. This L1420
+  - `truncate(self, doctype: str)` — Truncate a table in the database. This runs a DDL command `TRUNCATE TABLE`. L1437
+  - `get_last_created(self, doctype)` L1445
+  - `log_touched_tables(self, query)` L1452
+  - `bulk_insert(self, doctype: str, fields: list[str], values: Iterable[Sequence[Any]], ignore_duplicates=False, *, chunk_size=10000)` — Insert multiple records at a time L1476
+  - `create_sequence(self, *args, **kwargs)` L1507
+  - `set_next_sequence_val(self, *args, **kwargs)` L1512
+  - `get_next_sequence_val(self, *args, **kwargs)` L1517
+  - `get_row_size(self, doctype: str)` — Get estimated max row size of any table in bytes. L1522
+  - `rename_column(self, doctype: str, old_column_name: str, new_column_name: str)` L1526
+  - `unbuffered_cursor(self)` — Context manager to temporarily use unbuffered cursor. L1530
+  - `get_routines(self)` L1545
+- `savepoint(catch: type | tuple[type, ...]=Exception)` — Wrapper for wrapping blocks of DB operations in a savepoint. L1559
+- `get_query_execution_timeout()` — Get execution timeout based on current timeout in different contexts. L1584
+
+### frappe.database.db_manager
+- **class DbManager**() L5
+  - `get_current_host(self)` L13
+  - `create_user(self, user, password, host=None)` L16
+  - `delete_user(self, target, host=None)` L21
+  - `create_database(self, target)` L25
+  - `drop_database(self, target)` L30
+  - `grant_all_privileges(self, target, user, host=None)` L33
+  - `flush_privileges(self)` L46
+  - `get_database_list(self)` L49
+  - `restore_database(verbose: bool, target: str, source: str, user: str, password: str)` — Function to restore the given SQL file to the target database. L53
+
+### frappe.database.duckdb.database
+- `get_type_map()` L8
+- `get_pyarrow_type_map()` L47
+- `get_latest_sync(doctype: str | None=None)` L88
+- **class DuckDBConnection**() L97
+  - `execute(self, query, parameters=None)` L106
+  - `sql(self, query)` L110
+- **class DuckDBRelation**() L114
+  - `fetchall(self)` L123
+  - `fetchone(self)` L128
+  - `fetchmany(self, size=1)` L136
+- `start_duckdb_sync()` L144
+
+### frappe.database.duckdb.schema
+- **class DuckDBColumn**(DbColumn) L12
+  - `get_definition(self, for_modification=False)` L13
+- **class DuckDBTable**(DBTable) L58
+  - `is_new(self, conn)` L59
+  - `sync(self, conn)` L63
+  - `get_column_definitions(self)` L72
+  - `get_all_column_definitions(self)` L84
+  - `get_columns_from_docfields(self)` — get columns from docfields and custom fields L132
+  - `get_all_columns(self)` L152
+  - `create(self, conn)` L194
+  - `get_arrow_schema(self)` L201
+
+### frappe.database.mariadb.database
+- **class MariaDBExceptionUtil**() L16
+  - `is_deadlocked(e: pymysql.Error)` L29
+  - `is_timedout(e: pymysql.Error)` L34
+  - `is_read_only_mode_error(e: pymysql.Error)` L38
+  - `is_table_missing(e: pymysql.Error)` L42
+  - `is_missing_table(e: pymysql.Error)` L46
+  - `is_missing_column(e: pymysql.Error)` L50
+  - `is_duplicate_fieldname(e: pymysql.Error)` L54
+  - `is_duplicate_entry(e: pymysql.Error)` L58
+  - `is_access_denied(e: pymysql.Error)` L62
+  - `cant_drop_field_or_key(e: pymysql.Error)` L66
+  - `is_syntax_error(e: pymysql.Error)` L70
+  - `is_statement_timeout(e: pymysql.Error)` L74
+  - `is_data_too_long(e: pymysql.Error)` L78
+  - `is_db_table_size_limit(e: pymysql.Error)` L82
+  - `is_primary_key_violation(e: pymysql.Error)` L86
+  - `is_unique_key_violation(e: pymysql.Error)` L94
+  - `is_interface_error(e: pymysql.Error)` L102
+- **class MariaDBConnectionUtil**() L106
+  - `get_connection(self)` L107
+  - `create_connection(self)` L116
+  - `set_execution_timeout(self, seconds: float)` L119
+  - `get_execution_timeout(self)` L122
+  - `get_connection_settings(self)` L125
+- **class MariaDBDatabase**(MariaDBConnectionUtil, MariaDBExceptionUtil, Database) L164
+  - `setup_type_map(self)` L174
+  - `get_database_size(self)` — 'Returns database size in MB L213
+  - `log_query(self, query, values, debug, explain)` L227
+  - `escape(s, percent=True)` — Excape quotes and percent in given string. L240
+  - `is_type_number(code)` L261
+  - `is_type_datetime(code)` L265
+  - `rename_table(self, old_name: str, new_name: str)` L268
+  - `describe(self, doctype: str)` L273
+  - `change_column_type(self, doctype: str, column: str, type: str, nullable: bool=False)` L277
+  - `rename_column(self, doctype: str, old_column_name, new_column_name)` L284
+  - `create_auth_table(self)` L298
+  - `create_global_search_table(self)` L310
+  - `create_user_settings_table(self)` L327
+  - `get_on_duplicate_update(key=None)` L338
+  - `get_table_columns_description(self, table_name)` — Returns list of column and its description L341
+  - `get_column_type(self, doctype, column)` — Returns column type from database. L363
+  - `has_index(self, table_name, index_name)` L378
+  - `get_column_index(self, table_name: str, fieldname: str, unique: bool=False)` — Check if column exists for a specific fields in specified order. L384
+  - `add_index(self, doctype: str, fields: list, index_name: str | None=None)` — Creates an index with given fields if not already created. L414
+  - `add_unique(self, doctype, fields, constraint_name=None)` L439
+  - `updatedb(self, doctype, meta=None)` — Syncs a `DocType` to the table L456
+  - `get_database_list(self)` L474
+  - `get_tables(self, cached=True)` — Returns list of tables L477
+  - `get_row_size(self, doctype: str)` — Get estimated max row size of any table in bytes. L498
+  - `unbuffered_cursor(self)` L552
+  - `estimate_count(self, doctype: str)` — Get estimated count of total rows in a table. L566
+
+### frappe.database.mariadb.schema
+- **class MariaDBTable**(DBTable) L8
+  - `create(self)` L9
+  - `alter(self)` L65
+
+### frappe.database.mariadb.setup_db
+- `get_mariadb_variables()` L9
+- `get_mariadb_version(version_string: str='')` L13
+- `setup_database(force, verbose, mariadb_user_host_login_scope=None)` L21
+- `drop_user_and_database(db_name, root_login, root_password)` L55
+- `bootstrap_database(verbose, source_sql=None)` L63
+- `import_db_from_sql(source_sql=None, verbose=False)` L84
+- `check_compatible_versions()` L97
+- `get_root_connection(root_login, root_password)` L119
+
+### frappe.database.operator_map
+- `like(key: Field, value: str)` — Wrapper method for `LIKE` L15
+- `func_in(key: Field, value: list | tuple)` — Wrapper method for `IN` L28
+- `not_like(key: Field, value: str)` — Wrapper method for `NOT LIKE` L43
+- `func_not_in(key: Field, value: list | tuple | str)` — Wrapper method for `NOT IN` L56
+- `func_regex(key: Field, value: str)` — Wrapper method for `REGEX` L71
+- `func_between(key: Field, value: list | tuple)` — Wrapper method for `BETWEEN` L84
+- `func_is(key, value)` — Wrapper for IS L97
+- `func_timespan(key: Field, value: str)` — Wrapper method for `TIMESPAN` L109
+
+### frappe.database.postgres.database
+- **class PostgresExceptionUtil**() L46
+  - `is_deadlocked(e)` L57
+  - `is_timedout(e)` L61
+  - `is_read_only_mode_error(e)` L66
+  - `is_syntax_error(e)` L70
+  - `is_table_missing(e)` L74
+  - `is_missing_table(e)` L78
+  - `is_missing_column(e)` L82
+  - `is_access_denied(e)` L86
+  - `cant_drop_field_or_key(e)` L90
+  - `is_duplicate_entry(e)` L94
+  - `is_primary_key_violation(e)` L98
+  - `is_unique_key_violation(e)` L102
+  - `is_duplicate_fieldname(e)` L106
+  - `is_statement_timeout(e)` L110
+  - `is_data_too_long(e)` L114
+  - `is_db_table_size_limit(e)` L118
+  - `is_interface_error(e)` L122
+- **class PostgresDatabase**(PostgresExceptionUtil, Database) L126
+  - `setup_type_map(self)` L130
+  - `last_query(self)` L170
+  - `get_connection(self)` L173
+  - `set_execution_timeout(self, seconds: float)` L190
+  - `get_execution_timeout(self)` L194
+  - `execution_timeout(self, seconds: float)` — A timed out statement aborts the transaction, which rejects the restore and ends `set loca L199
+  - `escape(self, s, percent=True)` — Escape quotes and percent in given string. L209
+  - `get_database_size(self)` — 'Returns database size in MB L227
+  - `sql(self, query, values=EmptyQueryValues, *args, **kwargs)` L235
+  - `lazy_mogrify(self, *args, **kwargs)` L238
+  - `get_tables(self, cached=True)` L241
+  - `format_date(self, date)` L253
+  - `is_type_number(code)` L264
+  - `is_type_datetime(code)` L268
+  - `rename_table(self, old_name: str, new_name: str)` L271
+  - `describe(self, doctype: str)` L276
+  - `change_column_type(self, doctype: str, column: str, type: str, nullable: bool=False, use_cast: bool=False)` L282
+  - `rename_column(self, doctype: str, old_column_name: str, new_column_name: str)` L298
+  - `create_auth_table(self)` L304
+  - `create_global_search_table(self)` L316
+  - `create_user_settings_table(self)` L329
+  - `updatedb(self, doctype, meta=None)` — Syncs a `DocType` to the table L339
+  - `get_on_duplicate_update(key='name')` L358
+  - `check_implicit_commit(self, query)` L363
+  - `has_index(self, table_name, index_name)` L366
+  - `add_index(self, doctype: str, fields: list, index_name: str | None=None)` — Creates an index with given fields if not already created. L372
+  - `add_unique(self, doctype, fields, constraint_name=None)` L381
+  - `get_table_columns_description(self, table_name)` — Returns list of column and its description L402
+  - `get_column_type(self, doctype, column)` — Returns column type from database. L430
+  - `get_database_list(self)` L445
+  - `estimate_count(self, doctype: str)` — Get estimated count of total rows in a table. L448
+- `modify_query(query)` — "Modifies query according to the requirements of postgres L457
+- `modify_values(values)` L475
+- `replace_locate_with_strpos(query)` L503
+
+### frappe.database.postgres.schema
+- **class PostgresTable**(DBTable) L7
+  - `create(self)` L8
+  - `create_indexes(self)` L54
+  - `alter(self)` L69
+
+### frappe.database.postgres.setup_db
+- `setup_database()` L8
+- `bootstrap_database(verbose, source_sql=None)` L28
+- `import_db_from_sql(source_sql=None, verbose=False)` L47
+- `get_root_connection(root_login=None, root_password=None)` L60
+- `drop_user_and_database(db_name, root_login, root_password)` L88
+
+### frappe.database.query
+- **class Engine**() L30
+  - `get_query(self, table: str | Table, fields: list | tuple | None=None, filters: dict[str, str | int] | str | int | list[list | str | int] | None=None, order_by: str | None=None, group_by: str | None=None, limit: int | None=None, offset: int | None=None, distinct: bool=False, for_update: bool=False, update: bool=False, into: bool=False, delete: bool=False, *, validate_filters: bool=False, skip_locked: bool=False, wait: bool=True)` L31
+  - `apply_fields(self, fields)` L91
+  - `apply_filters(self, filters: dict[str, str | int] | str | int | list[list | str | int] | None=None)` L106
+  - `apply_list_filters(self, filter: list)` L132
+  - `apply_dict_filters(self, filters: dict[str, str | int | list])` L143
+  - `get_function_object(self, field: str)` — Expects field to look like 'SUM(*)' or 'name' or something similar. Returns PyPika Functio L212
+  - `sanitize_fields(self, fields: str | list | tuple)` L268
+  - `parse_string_field(self, field: str)` L278
+  - `parse_fields(self, fields: str | list | tuple | None)` L292
+  - `apply_order_by(self, order_by: str | None)` L329
+- **class Permission**() L340
+  - `check_permissions(cls, query, **kwargs)` L342
+  - `get_tables_from_query(query: str)` L366
+- **class DynamicTableField**() L370
+  - `parse(field: str, doctype: str)` L393
+  - `apply_select(self, query: QueryBuilder)` L412
+- **class ChildTableField**(DynamicTableField) L416
+  - `apply_select(self, query: QueryBuilder)` L431
+  - `apply_join(self, query: QueryBuilder)` L436
+- **class LinkTableField**(DynamicTableField) L446
+  - `apply_select(self, query: QueryBuilder)` L460
+  - `apply_join(self, query: QueryBuilder)` L465
+- **class ChildQuery**() L473
+  - `get_query(self, parent_names=None)` L488
+- `literal_eval_(literal)` L502
+- `has_function(field)` L509
+- `get_nested_set_hierarchy_result(doctype: str, name: str, hierarchy: str)` — Get matching nodes based on operator. L516
+
+### frappe.database.schema
+- **class InvalidColumnName**(frappe.ValidationError) L17
+- **class DBTable**() L21
+  - `sync(self)` L42
+  - `create(self)` L52
+  - `get_column_definitions(self)` L55
+  - `get_index_definitions(self)` L66
+  - `get_columns_from_docfields(self)` — get columns from docfields and custom fields L78
+  - `validate(self)` — Check if change in varchar length isn't truncating the columns L109
+  - `is_new(self)` L167
+  - `setup_table_columns(self)` L170
+  - `alter(self)` L175
+- **class DbColumn**() L179
+  - `get_definition(self, for_modification=False)` L191
+  - `build_for_alter_table(self, current_def)` L217
+  - `default_changed(self, current_def)` L261
+  - `default_changed_for_decimal(self, current_def)` L283
+- `validate_column_name(n)` L311
+- `validate_column_length(fieldname)` L323
+- `get_definition(fieldtype, precision=None, length=None, duckdb=False)` L328
+- `add_column(doctype, column_name, fieldtype, precision=None, length=None, default=None, not_null=False)` L376
+
+### frappe.database.sequence
+- `create_sequence(doctype_name: str, *, slug: str='_id_seq', temporary: bool=False, check_not_exists: bool=False, cycle: bool=False, cache: int=SEQUENCE_CACHE, start_value: int=0, increment_by: int=0, min_value: int=0, max_value: int=0)` L21
+- `get_next_val(doctype_name: str, slug: str='_id_seq')` L75
+- `set_next_val(doctype_name: str, next_val: int, *, slug: str='_id_seq', is_val_used: bool=False)` L89
+
+### frappe.database.utils
+- `convert_backtick_identifiers(query: str)` — Rewrite MySQL-style ```identifier``` quoting as ANSI ``"identifier"``. L58
+- `is_query_type(query: str, query_type: str | tuple[str])` L77
+- `redact_credentials(query: str)` — Mask passwords in a query before it is logged. L81
+- `is_pypika_function_object(field: str)` L88
+- `get_doctype_name(table_name: str)` L92
+- **class LazyString**() L99
+  - `value(self)` L104
+- **class LazyDecode**(LazyString) L114
+- **class LazyMogrify**(LazyString) L124
+- `dangerously_reconnect_on_connection_abort(func)` — Reconnect on connection failure. L135
+- `drop_index_if_exists(table: str, index: str)` L158

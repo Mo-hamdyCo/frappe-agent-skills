@@ -1,0 +1,50 @@
+name: Regenerate API index
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Frappe/ERPNext branch (version-15, version-16)"
+        required: true
+        default: "version-15"
+  schedule:
+    - cron: "0 3 * * 1"   # weekly
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ github.event.inputs.branch || 'version-15' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve version label
+        id: v
+        run: echo "label=v${BRANCH#version-}" >> "$GITHUB_OUTPUT"
+
+      - name: Clone apps
+        run: |
+          git clone --depth 1 -b "$BRANCH" https://github.com/frappe/frappe.git /tmp/frappe
+          git clone --depth 1 -b "$BRANCH" https://github.com/frappe/erpnext.git /tmp/erpnext
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build index
+        run: |
+          python tools/build_index.py --version "${{ steps.v.outputs.label }}" \
+            --app frappe=/tmp/frappe --app erpnext=/tmp/erpnext \
+            --out skills/frappe-api-index/references
+
+      - name: Open PR with changes
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: "index/${{ steps.v.outputs.label }}"
+          title: "chore: regenerate API index (${{ steps.v.outputs.label }})"
+          commit-message: "chore: regenerate API index (${{ steps.v.outputs.label }})"
+          body: "Automated regeneration from frappe/frappe and frappe/erpnext @ ${{ env.BRANCH }}."

@@ -1,0 +1,31 @@
+# API: installer
+
+### frappe.installer
+- `install_db(root_login=None, root_password=None, db_name=None, source_sql=None, admin_password=None, verbose=True, force=0, site_config=None, reinstall=False, db_password=None, db_type=None, db_host=None, db_port=None, setup=True, mariadb_user_host_login_scope=None, db_socket=None)` L127
+- `find_org(org_repo: str)` — find the org a repo is in L189
+- `fetch_details_from_tag(_tag: str)` — parse org, repo, tag from string L217
+- `parse_app_name(name: str)` — parse repo name from name L245
+- `install_app(name, verbose=False, set_as_patched=True, force=False)` L274
+- `add_to_installed_apps(app_name, rebuild_website=True)` L346
+- `remove_from_installed_apps(app_name)` L359
+- `remove_app(app_name, dry_run=False, yes=False, no_backup=False, force=False)` — Remove app and all linked to the app's module with the app from a site. L374
+- `post_install(rebuild_website=False)` L528
+- `set_all_patches_as_completed(app)` L539
+- `init_singles()` L548
+- `make_conf(db_name=None, db_password=None, site_config=None, db_type=None, db_host=None, db_port=None, db_socket=None)` L565
+- `make_site_config(db_name=None, db_password=None, site_config=None, db_type=None, db_socket=None, db_host=None, db_port=None)` L589
+- `update_site_config(key, value, validate=True, site_config_path=None)` — Update a value in site_config L621
+- `get_site_config_path()` L667
+- `get_conf_params(db_name=None, db_password=None)` L671
+- `make_site_dirs()` L685
+- `add_module_defs(app, ignore_if_duplicate=False)` L697
+- `remove_missing_apps()` L706
+- `convert_archive_content(sql_file_path)` L721
+- `extract_files(site_name, file_path)` — Extract a public/private files archive directly into the site directory. L768
+- `is_downgrade(sql_file_path, verbose=False)` — Check if input db backup will get downgraded on current bench L798
+- `get_old_backup_version(sql_file_path: str)` — Return the frappe version used to create the specified database dump. L822
+- `get_backup_version(sql_file_path: str)` — Return the frappe version used to create the specified database dump. L833
+- `is_partial(sql_file_path: str)` — Function to return whether the database dump is a partial backup or not L849
+- `partial_restore(sql_file_path, verbose=False)` L860
+- `validate_database_sql(path: str, _raise: bool=True)` — Check if file has contents and if `__Auth` table exists L881
+- `get_db_dump_header(file_path: str, file_bytes: int=256)` — Get the header of a database dump file L915

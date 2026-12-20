@@ -1,0 +1,45 @@
+# API: translate
+
+### frappe.translate
+- `get_language(lang_list: list | None=None)` — Set `frappe.local.lang` from HTTP headers at beginning of request L33
+- `get_parent_language(lang: str)` — If the passed language is a variant, return its parent L84
+- `get_user_lang(user: str | None=None)` — Set frappe.local.lang from user preferences on session beginning or resumption L96
+- `get_lang_code(lang: str)` L109
+- `set_default_language(lang)` — Set Global default language L115
+- `get_lang_dict()` — Return all languages in dict format, full name is the key e.g. `{"english":"en"}`. L122
+- `get_messages_for_boot()` — Return all message translations that are required on boot. L129
+- `get_all_translations(lang: str)` — Load and return the entire translations dictionary for a language from apps + user transla L135
+- `get_translations_from_apps(lang, apps=None)` — Combine all translations from `.csv` files in all `apps`. L174
+- `get_translations_from_csv(lang, app)` L192
+- `get_translation_dict_from_file(path, lang, app, throw=False)` — Return translation dict from given CSV file at path L198
+- `get_user_translations(lang)` L223
+- `clear_cache()` — Clear all translation assets from :meth:`frappe.cache` L241
+- `get_messages_for_app(app, deduplicate=True)` — Return all messages (list) for a specified `app`. L248
+- `get_messages_from_navbar()` — Return all labels from Navbar Items, as specified in Navbar Settings. L309
+- `get_messages_from_doctype(name)` — Extract all translatable messages for a doctype. Includes labels, Python code, L315
+- `get_messages_from_workflow(doctype=None, app_name=None)` L361
+- `get_messages_from_custom_fields(app_name)` L432
+- `get_messages_from_page(name)` — Return all translatable strings from a :class:`frappe.core.doctype.Page`. L468
+- `get_messages_from_report(name)` — Return all translatable strings from a :class:`frappe.core.doctype.Report`. L473
+- `get_server_messages(app)` — Extracts all translatable strings (tagged with :func:`frappe._`) from Python modules L520
+- `get_messages_from_include_files(app_name=None)` — Return messages from js files included at time of boot like desk.min.js for desk and web. L541
+- `get_all_messages_from_js_files(app_name=None)` — Extracts all translatable strings from app `.js` files L559
+- `get_messages_from_file(path: str)` — Return a list of transatable strings from a code file. L575
+- `extract_messages_from_python_code(code: str)` — Extracts translatable strings from Python code using babel. L620
+- `extract_messages_from_javascript_code(code: str)` — Extracts translatable strings from JavaScript code using babel. L645
+- `read_csv_file(path)` — Read CSV file and return as list of list L668
+- `write_csv_file(path, app_messages, lang_dict)` — Write translation CSV file. L680
+- `get_untranslated(lang, untranslated_file, get_all=False, app='_ALL_APPS')` — Return all untranslated strings for a language and write in a file. L710
+- `update_translations(lang, untranslated_file, translated_file, app='_ALL_APPS')` — Update translations from a source and target file for a given language. L757
+- `import_translations(lang, path)` — Import translations from file in standard format L798
+- `migrate_translations(source_app, target_app)` — Migrate target-app-specific translations from source-app to target-app L808
+- `rebuild_all_translation_files()` — Rebuild all translation files: `[app]/translations/[lang].csv`. L851
+- `write_translations_file(app, lang, full_dict=None, app_messages=None)` — Write a translation file for a given language. L858
+- `send_translations(translation_dict)` — Append translated dict in `frappe.local.response` L877
+- `deduplicate_messages(messages)` L885
+- `update_translations_for_source(source: str | None=None, translation_dict: str | None=None)` [W] L892
+- `get_translations(source_text)` [W] L927
+- `get_all_languages(with_language_name: bool=False)` [W guest] — Return all enabled language codes ar, ch etc. L939
+- `get_preferred_language_cookie()` L954
+- `get_translated_doctypes()` L958
+- `print_language(language: str)` — Ensure correct globals for printing in a specific language. L967

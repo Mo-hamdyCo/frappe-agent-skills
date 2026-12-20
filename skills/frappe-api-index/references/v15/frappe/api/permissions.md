@@ -1,0 +1,37 @@
+# API: permissions
+
+### frappe.permissions
+- `print_has_permission_check_logs(func)` L40
+- `has_permission(doctype, ptype='read', doc=None, user=None, raise_exception=True, *, parent_doctype=None, debug=False, ignore_share_permissions=False)` — Return True if user has permission `ptype` for given `doctype`. L77
+- `get_doc_permissions(doc, user=None, ptype=None, debug=False)` — Return a dict of evaluated permissions for given `doc` like `{"read":1, "write":1}` L209
+- `get_role_permissions(doctype_meta, user=None, is_owner=None, debug=False)` — Returns dict of evaluated role permissions like L264
+- `get_user_permissions(user)` L327
+- `has_user_permission(doc, user=None, debug=False, ptype=None)` — Return True if User is allowed to view considering User Permissions. L333
+- `has_controller_permissions(doc, ptype, user=None, debug=False)` — Return controller permissions if denied, True if not defined. L455
+- `get_doctypes_with_read(user=None)` L476
+- `get_valid_perms(doctype=None, user=None)` — Get valid permissions for the current user from DocPerm and Custom DocPerm L480
+- `get_all_perms(role)` — Returns valid permissions for a given role L498
+- `get_roles(user=None, with_standard=True)` — get roles of current user L510
+- `get_doctype_roles(doctype, access_type='read')` — Returns a list of roles that are allowed to access passed doctype. L547
+- `get_perms_for(roles, perm_doctype='DocPerm')` — Get perms for given roles L553
+- `get_doctypes_with_custom_docperms()` — Returns all the doctypes with Custom Docperms L559
+- `add_user_permission(doctype, name, user, ignore_permissions=False, applicable_for=None, is_default=0, hide_descendants=0)` — Add user permission L566
+- `remove_user_permission(doctype, name, user, ignore_permissions=False)` L596
+- `clear_user_permissions_for_doctype(doctype, user=None)` L605
+- `can_import(doctype, raise_exception=False)` L614
+- `can_export(doctype, raise_exception=False, is_owner=False)` L623
+- `update_permission_property(doctype, role, permlevel, ptype, value=None, validate=True, if_owner=0)` — Update a property in Custom Perm L634
+- `setup_custom_perms(parent)` — if custom permssions are not setup for the current doctype, set them up L660
+- `add_permission(doctype, role, permlevel=0, ptype=None)` — Add a new permission rule to the given doctype L667
+- `copy_perms(parent)` — Copy all DocPerm in to Custom DocPerm for the given document L707
+- `reset_perms(doctype)` — Reset permissions for given doctype. L715
+- `get_linked_doctypes(dt: str)` L723
+- `get_doc_name(doc)` L736
+- `allow_everything()` — returns a dict with access to everything L742
+- `get_allowed_docs_for_doctype(user_permissions, doctype)` — Returns all the docs from the passed user_permissions that are L750
+- `filter_allowed_docs_for_doctype(user_permissions, doctype, with_default_doc=True)` — Returns all the docs from the passed user_permissions that are L756
+- `push_perm_check_log(log, debug=False)` L770
+- `has_child_permission(child_doctype, ptype='read', child_doc=None, user=None, raise_exception=True, parent_doctype=None, *, debug=False)` L778
+- `is_system_user(user: str | None=None)` L869
+- `check_doctype_permission(doctype: str, ptype: str='read')` — Designed specfically to override DoesNotExistError in some scenarios. L873
+- `handle_does_not_exist_error(fn)` — Decorator to override DoesNotExistError when handling exceptions. L890

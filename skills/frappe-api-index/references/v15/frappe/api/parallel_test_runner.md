@@ -1,0 +1,33 @@
+# API: parallel_test_runner
+
+### frappe.parallel_test_runner
+- **class ParallelTestRunner**() L22
+  - `setup_test_site(self)` L32
+  - `before_test_setup(self)` L45
+  - `run_tests(self)` L60
+  - `run_tests_for_file(self, file_info)` L68
+  - `create_test_dependency_records(self, module, path, filename)` L85
+  - `get_module(self, path, filename)` L100
+  - `print_result(self)` L112
+  - `get_test_file_list(self)` L124
+  - `get_test_count(test)` — Get approximate count of tests inside a file L134
+- `split_by_weight(work, weights, chunk_count)` — Roughly split work by respective weight while keep ordering. L144
+- **class ParallelTestResult**(unittest.TextTestResult) L168
+  - `startTest(self, test)` L169
+  - `getTestMethodName(self, test)` L178
+  - `addSuccess(self, test)` L181
+  - `addError(self, test, err)` L188
+  - `addFailure(self, test, err)` L192
+  - `addSkip(self, test, reason)` L196
+  - `addExpectedFailure(self, test, err)` L200
+  - `addUnexpectedSuccess(self, test)` L204
+  - `printErrors(self)` L208
+  - `printErrorList(self, flavour, errors, color)` L213
+- `get_all_tests(app)` L224
+- **class ParallelTestWithOrchestrator**(ParallelTestRunner) L247
+  - `run_tests(self)` L273
+  - `get_test_file_list(self)` L278
+  - `register_instance(self)` L282
+  - `get_next_test(self)` L287
+  - `print_result(self)` L292
+  - `call_orchestrator(self, endpoint, data=None)` L296

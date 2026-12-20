@@ -1,0 +1,36 @@
+# API: twofactor
+
+### frappe.twofactor
+- `get_default(key)` L21
+- `set_default(key, value)` L25
+- `clear_default(key)` L29
+- **class ExpiredLoginException**(Exception) L33
+- `toggle_two_factor_auth(state, roles=None)` — Enable or disable 2FA in site_config and roles L37
+- `two_factor_is_enabled(user=None)` — Returns True if 2FA is enabled. L45
+- `should_run_2fa(user)` — Check if 2fa should run. L68
+- `get_cached_user_pass()` — Get user and password if set. L73
+- `authenticate_for_2factor(user)` — Authenticate two factor for enabled user before login. L83
+- `cache_2fa_data(user, token, otp_secret, tmp_id)` — Cache and set expiry for data. L97
+- `two_factor_is_enabled_for_(user)` — Check if 2factor is enabled for user. L112
+- `get_otpsecret_for_(user)` — Set OTP Secret for user even if not set. L130
+- `get_verification_method()` L142
+- `confirm_otp_token(login_manager, otp=None, tmp_id=None)` — Confirm otp matches. L146
+- `get_verification_obj(user, token, otp_secret)` L188
+- `process_2fa_for_sms(user, token, otp_secret)` — Process sms method for 2fa. L205
+- `process_2fa_for_otp_app(user, otp_secret, otp_issuer)` — Process OTP App method for 2fa. L218
+- `process_2fa_for_email(user, token, otp_secret, otp_issuer, method='Email')` — Process Email method for 2fa. L228
+- `get_email_subject_for_2fa(kwargs_dict)` — Get email subject for 2fa. L255
+- `get_email_body_for_2fa(kwargs_dict)` — Get email body for 2fa. L263
+- `get_email_subject_for_qr_code(kwargs_dict)` — Get QRCode email subject. L273
+- `get_email_body_for_qr_code(kwargs_dict)` — Get QRCode email body. L281
+- `get_link_for_qrcode(user, totp_uri)` — Get link to temporary page showing QRCode. L289
+- `send_token_via_sms(otpsecret, token=None, phone_no=None)` — Send token as sms to user. L300
+- `get_rendered_otp_message(otp: str)` L337
+- `send_token_via_email(user, token, otp_secret, otp_issuer, subject=None, message=None)` — Send token to user as email. L345
+- `get_qr_svg_code(totp_uri)` — Get SVG code to display Qrcode for OTP. L365
+- `create_barcode_folder()` — Get Barcodes folder. L381
+- `delete_qrimage(user, check_expiry=False)` — Delete Qrimage when user logs in. L392
+- `delete_all_barcodes_for_users()` — Task to delete all barcodes for user. L405
+- `should_remove_barcode_image(barcode)` — Check if it's time to delete barcode image from server. L415
+- `disable()` L425
+- `reset_otp_secret(user: str)` [W] L430

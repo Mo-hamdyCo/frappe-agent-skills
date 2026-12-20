@@ -1,0 +1,31 @@
+# API: frappeclient
+
+### frappe.frappeclient
+- **class AuthError**(Exception) L12
+- **class SiteExpiredError**(Exception) L16
+- **class SiteUnreachableError**(Exception) L20
+- **class FrappeException**(Exception) L24
+- **class FrappeClient**() L28
+  - `setup_key_authentication_headers(self)` L87
+  - `logout(self)` — Logout session L99
+  - `get_list(self, doctype, fields='["name"]', filters=None, limit_start=0, limit_page_length=None)` — Returns list of records of a particular type L110
+  - `insert(self, doc)` — Insert a document to the remote server L127
+  - `insert_many(self, docs)` — Insert multiple documents to the remote server L139
+  - `update(self, doc)` — Update a remote document L145
+  - `bulk_update(self, docs)` — Bulk update documents remotely L155
+  - `delete(self, doctype, name)` — Delete remote document by name L161
+  - `submit(self, doc)` — Submit remote document L168
+  - `get_value(self, doctype, fieldname=None, filters=None)` — Returns a value form a document L174
+  - `set_value(self, doctype, docname, fieldname, value)` — Set a value in a remote document L189
+  - `cancel(self, doctype, name)` — Cancel a remote document L206
+  - `get_doc(self, doctype, name='', filters=None, fields=None)` — Returns a single remote document L213
+  - `rename_doc(self, doctype, old_name, new_name)` — Rename remote document L235
+  - `migrate_doctype(self, doctype, filters=None, update=None, verbose=1, exclude=None, preprocess=None)` — Migrate records from another doctype L249
+  - `migrate_single(self, doctype)` L319
+  - `get_api(self, method, params=None)` L327
+  - `post_api(self, method, params=None, json=None)` L335
+  - `get_request(self, params)` L347
+  - `post_request(self, data)` L354
+  - `preprocess(self, params)` — convert dicts, lists to json L361
+  - `post_process(self, response)` L369
+- **class FrappeOAuth2Client**(FrappeClient) L400

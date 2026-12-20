@@ -1,0 +1,44 @@
+# API: accounts.party
+
+### erpnext.accounts.party
+- **class DuplicatePartyAccountError**(frappe.ValidationError) L73
+- `get_party_details(party=None, account=None, party_type='Customer', company=None, posting_date=None, bill_date=None, price_list=None, currency=None, doctype=None, fetch_payment_terms_template=True, party_address=None, company_address=None, shipping_address=None, dispatch_address=None, pos_profile=None)` [W] L78
+- `set_address_details(party_details, party, party_type, doctype=None, company=None, party_address=None, company_address=None, shipping_address=None, dispatch_address=None, *, ignore_permissions=False)` L206
+- `get_regional_address_details(party_details, doctype, company)` L318
+- `complete_contact_details(party_details)` L322
+- `set_contact_details(party_details, party, party_type, contact_person=None)` L359
+- `set_other_values(party_details, party, party_type)` L364
+- `get_default_price_list(party)` — Return the first enabled default price list for party (Document object) L379
+- `get_permitted_price_lists(doctype=None)` L393
+- `get_usable_price_list(price_lists, party_doctype)` L402
+- `set_price_list(party_details, party, party_type, given_price_list, pos=None, doctype=None)` L413
+- `set_account_and_due_date(party, account, party_type, company, posting_date, bill_date, doctype)` L446
+- `get_party_account(party_type: str, party: str | None=None, company: str | None=None, include_advance: bool=False)` [W] — Returns the account for the given `party`. L465
+- `find_party_account(party_type, party, company)` — Resolve the account after the caller has authorized access to the party. L489
+- `check_account_permission(account)` L538
+- `get_party_advance_account(party_type, party, company)` L547
+- `get_party_account_currency(party_type, party, company)` L572
+- `get_party_gle_currency(party_type, party, company)` L580
+- `get_party_gle_account(party_type, party, company)` L604
+- `validate_party_gle_currency(party_type, party, company, party_account_currency=None)` — Validate party account currency with existing GL Entry's currency L628
+- `validate_party_accounts(doc)` L649
+- `validate_party_account_rows(doc, party_type)` L675
+- `validate_party_account_type(party_type, row)` L703
+- `get_due_date(posting_date, party_type, party, company=None, bill_date=None, template_name=None)` [W] — Get due date from `Payment Terms Template` L716
+- `get_due_date_from_template(template_name, posting_date, bill_date)` — Inspects all `Payment Term`s from the a `Payment Terms Template` and returns the due L737
+- `validate_due_date(posting_date, due_date, bill_date=None, template_name=None, doctype=None)` L758
+- `validate_due_date_with_template(posting_date, due_date, bill_date, template_name, doctype=None)` L765
+- `get_address_tax_category(tax_category=None, billing_address=None, shipping_address=None, party_type=None, party=None, pos_profile=None)` [W] L789
+- `get_party_tax_category(party_type, party, pos_profile=None)` L813
+- `set_taxes(party, party_type, posting_date, company, customer_group=None, supplier_group=None, tax_category=None, billing_address=None, shipping_address=None, use_for_shopping_cart=None)` [W] L826
+- `get_payment_terms_template(party_name, party_type, company=None)` [W] L876
+- `validate_party_frozen_disabled(party_type, party_name)` L902
+- `validate_account_party_type(self)` L923
+- `get_dashboard_info(party_type, party, loyalty_program=None)` L944
+- `get_party_shipping_address(doctype: str, name: str)` — Returns an Address name (best guess) for the given doctype and name for which `address_typ L1051
+- `get_partywise_advanced_payment_amount(party_type, posting_date=None, future_payment=0, company=None, party=None)` L1085
+- `get_default_contact(doctype: str, name: str)` — Returns contact name only if there is a primary contact for given doctype and name. L1145
+- `add_party_account(party_type, party, company, account)` L1173
+- `render_address(address, check_permissions=True)` L1188
+- `is_company_address(address, company)` L1193
+- `validate_party_currency_before_merging(party_type, old_party, new_party)` L1201

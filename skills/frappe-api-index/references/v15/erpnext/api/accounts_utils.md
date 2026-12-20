@@ -1,0 +1,82 @@
+# API: accounts.utils
+
+### erpnext.accounts.utils
+- **class FiscalYearError**(frappe.ValidationError) L49
+- **class PaymentEntryUnlinkError**(frappe.ValidationError) L53
+- `get_fiscal_year(date=None, fiscal_year=None, label='Date', verbose=1, company=None, as_dict=False, boolean=False)` [W] L61
+- `get_fiscal_years(transaction_date=None, fiscal_year=None, label='Date', verbose=1, company=None, as_dict=False, boolean=False)` L76
+- `get_fiscal_year_filter_field(company=None)` [W] L155
+- `validate_fiscal_year(date, fiscal_year, company, label='Date', doc=None)` L172
+- `get_balance_on(account=None, date=None, party_type=None, party=None, company=None, in_account_currency=True, cost_center=None, ignore_account_permission=False, account_type=None, start_date=None)` L181
+- `get_count_on(account, fieldname, date)` L310
+- `add_ac(args=None)` [W] L397
+- `add_cc(args=None)` [W] L427
+- `reconcile_against_document(args, skip_ref_details_update_for_pe=False, active_dimensions=None)` — Cancel PE or JV, Update against document, split if required and resubmit L463
+- `check_if_advance_entry_modified(args)` — check if there is already a voucher reference L537
+- `validate_allocated_amount(args)` L600
+- `update_reference_in_journal_entry(d, journal_entry, do_not_save=False)` — Updates against document, if partial amount splits into rows L608
+- `update_reference_in_payment_entry(d, payment_entry, do_not_save=False, skip_ref_details_update_for_pe=False, dimensions_dict=None)` L683
+- `get_remaining_reference_amount(reference_row, allocated_amount, currency)` L771
+- `get_reconciliation_effect_date(against_voucher_type, against_voucher, company, posting_date)` L788
+- `cancel_exchange_gain_loss_journal(parent_doc: dict | object, referenced_dt: str | None=None, referenced_dn: str | None=None)` — Cancel Exchange Gain/Loss for Sales/Purchase Invoice, if they have any. L811
+- `delete_exchange_gain_loss_journal(parent_doc: dict | object, referenced_dt: str | None=None, referenced_dn: str | None=None)` — Delete Exchange Gain/Loss for Sales/Purchase Invoice, if they have any. L836
+- `get_linked_exchange_gain_loss_journal(referenced_dt: str, referenced_dn: str, je_docstatus: int)` — Get all the linked exchange gain/loss journal entries for a given document. L861
+- `cancel_common_party_journal(self)` L888
+- `update_accounting_ledgers_after_reference_removal(ref_type: str | None=None, ref_no: str | None=None, payment_name: str | None=None)` L928
+- `remove_ref_from_advance_section(ref_doc: object=None, payment_name: str | None=None)` L982
+- `unlink_ref_doc_from_payment_entries(ref_doc: object=None, payment_name: str | None=None)` L999
+- `remove_ref_doc_link_from_jv(ref_type: str | None=None, ref_no: str | None=None, payment_name: str | None=None)` L1006
+- `convert_to_list(result)` — Convert tuple to list L1041
+- `remove_ref_doc_link_from_pe(ref_type: str | None=None, ref_no: str | None=None, payment_name: str | None=None)` L1048
+- `repost_advance_payment_ledger(doc)` L1216
+- `get_company_default(company: str, fieldname: str, ignore_validation: bool=False)` [W] L1226
+- `fix_total_debit_credit()` L1244
+- `get_currency_precision()` L1267
+- `get_fraction_units(currency: str)` — Returns the number of fraction units for a currency. L1276
+- `get_zero_cutoff(currency: str)` — Returns the zero cutoff for a currency. L1287
+- `get_held_invoices(party_type, party)` — Returns a list of names Purchase Invoices for the given party that are on hold L1299
+- `get_outstanding_invoices(party_type, party, account, common_filter=None, posting_date=None, min_outstanding=None, max_outstanding=None, accounting_dimensions=None, vouchers=None, limit=None, voucher_no=None)` L1317
+- `get_account_name(account_type=None, root_type=None, is_group=None, account_currency=None, company=None)` — return account based on matching conditions L1396
+- `get_companies()` [W] — get a list of companies based on permission L1412
+- `get_children(doctype, parent, company, is_root=False)` [W] L1418
+- `get_account_balances(accounts, company)` [W] L1444
+- `create_payment_gateway_account(gateway, payment_channel='Email')` L1462
+- `update_cost_center(docname, cost_center_name, cost_center_number, company, merge)` [W] — Renames the document by adding the number as a prefix to the current name and updates L1520
+- `validate_field_number(doctype_name, docname, number_value, company, field_name)` — Validate if the number entered isn't already assigned to some other document. L1541
+- `get_autoname_with_number(number_value, doc_title, company)` — append title with prefix as number and suffix as company's abbreviation separated by '-' L1558
+- `parse_naming_series_variable(doc, variable)` L1572
+- `get_coa(doctype, parent, is_root=None, chart=None)` [W] L1584
+- `update_gl_entries_after(posting_date, posting_time, for_warehouses=None, for_items=None, warehouse_account=None, company=None)` L1602
+- `repost_gle_for_stock_vouchers(stock_vouchers: list[tuple[str, str]], posting_date: str, company: str | None=None, warehouse_account=None, repost_doc: Optional['RepostItemValuation']=None)` L1614
+- `get_stock_vouchers_to_repost_gl(stock_vouchers, company=None, repost_doc=None)` L1668
+- `sort_stock_vouchers_by_posting_date(stock_vouchers: list[tuple[str, str]], company=None)` L1704
+- `get_future_stock_vouchers(posting_date, posting_time, for_warehouses=None, for_items=None, company=None, to_datetime=None)` L1732
+- `get_voucherwise_gl_entries(future_stock_vouchers, posting_date)` — Get voucherwise list of GL entries. L1767
+- `compare_existing_and_expected_gle(existing_gle, expected_gle, precision)` L1795
+- `get_stock_accounts(company, voucher_type=None, voucher_no=None, accounts=None)` L1821
+- `get_stock_and_account_balance(account=None, posting_date=None, company=None)` L1858
+- `get_journal_entry(account, stock_adjustment_account, amount)` L1895
+- `check_and_delete_linked_reports(report)` — Check if reports are referenced in Desktop Icon L1909
+- `create_err_and_its_journals(company: dict)` L1917
+- `auto_create_exchange_rate_revaluation_daily()` — Executed by background job L1955
+- `auto_create_exchange_rate_revaluation_weekly()` — Executed by background job L1962
+- `auto_create_exchange_rate_revaluation_monthly()` — Executed by background job L1969
+- `get_payment_ledger_entries(gl_entries, cancel=0)` L1976
+- `get_advance_ledger_entry(gle, against_voucher_type, against_voucher_no, amount, cancel)` L2063
+- `create_payment_ledger_entry(gl_entries, cancel=0, adv_adj=0, update_outstanding='Yes', from_repost=0, partial_cancel=False, posting_date=None)` L2084
+- `update_voucher_outstanding(voucher_type, voucher_no, account, party_type, party, update_payment_schedule=False)` L2113
+- `sync_payment_schedule_outstanding(voucher_type, voucher_no, ref_doc=None)` — Make the Payment Schedule total outstanding match the invoice outstanding. L2172
+- `delink_original_entry(pl_entry, partial_cancel=False)` L2221
+- **class QueryPaymentLedger**() L2268
+  - `reset(self)` L2287
+  - `query_for_outstanding(self)` — Database query to fetch voucher amount and voucher outstanding using Common Table Expressi L2296
+  - `get_voucher_outstandings(self, vouchers=None, common_filter=None, posting_date=None, min_outstanding=None, max_outstanding=None, get_payments=False, get_invoices=False, accounting_dimensions=None, limit=None, voucher_no=None)` — Fetch voucher amount and outstanding amount from Payment Ledger using Database CTE L2481
+- `create_gain_loss_journal(company, posting_date, party_type, party, party_account, gain_loss_account, exc_gain_loss, dr_or_cr, reverse_dr_or_cr, ref1_dt, ref1_dn, ref1_detail_no, ref2_dt, ref2_dn, ref2_detail_no, cost_center, dimensions, project=None)` L2521
+- `get_party_types_from_account_type(account_type)` L2601
+- `get_advance_payment_doctypes()` — Get list of advance payment doctypes based on type. L2605
+- `run_ledger_health_checks()` L2614
+- `get_vouchers_reported_by(report_name, companies, filters)` L2640
+- `sync_auto_reconcile_config(auto_reconciliation_job_trigger: int=15)` L2650
+- `get_link_fields_grouped_by_option(doctype)` L2685
+- `build_qb_match_conditions(doctype, user=None)` L2696
+- `is_immutable_ledger_enabled()` L2726
